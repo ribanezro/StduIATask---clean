@@ -1,0 +1,823 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		057D0ABC2FA50583001FB001 /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 057D0ABB2FA50583001FB001 /* Network.framework */; };
+		05E7AB762F9D49EA00906816 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 05E7AB752F9D49EA00906816 /* WidgetKit.framework */; };
+		05E7AB782F9D49EA00906816 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 05E7AB772F9D49EA00906816 /* SwiftUI.framework */; };
+		05E7AB892F9D49EB00906816 /* StudIATaskWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 05E7AB732F9D49EA00906816 /* StudIATaskWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		05896BDF2EA0282F00CAC6B9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05896BC52EA0282E00CAC6B9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 05896BCC2EA0282E00CAC6B9;
+			remoteInfo = StudIATask;
+		};
+		05896BE92EA0282F00CAC6B9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05896BC52EA0282E00CAC6B9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 05896BCC2EA0282E00CAC6B9;
+			remoteInfo = StudIATask;
+		};
+		05E7AB872F9D49EB00906816 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05896BC52EA0282E00CAC6B9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 05E7AB722F9D49EA00906816;
+			remoteInfo = StudIATaskWidgetsExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		05E7AB8E2F9D49EB00906816 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				05E7AB892F9D49EB00906816 /* StudIATaskWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		057D0ABB2FA50583001FB001 /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
+		05896BCD2EA0282E00CAC6B9 /* StudIATask.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StudIATask.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		05896BDE2EA0282F00CAC6B9 /* StudIATaskTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StudIATaskTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		05896BE82EA0282F00CAC6B9 /* StudIATaskUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StudIATaskUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		05E7AB732F9D49EA00906816 /* StudIATaskWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StudIATaskWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		05E7AB752F9D49EA00906816 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		05E7AB772F9D49EA00906816 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		057D0ABD2FA5062A001FB001 /* Exceptions for "StudIATaskTests" folder in "StudIATaskTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				README.md,
+			);
+			target = 05896BDD2EA0282F00CAC6B9 /* StudIATaskTests */;
+		};
+		05896BF02EA0282F00CAC6B9 /* Exceptions for "StudIATask" folder in "StudIATask" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				AI/Algorithms/README.md,
+				AI/Models/README.md,
+				AI/README.md,
+				AI/Services/README.md,
+				AI/Tools/README.md,
+				Data/Persistence/README.md,
+				Data/README.md,
+				Data/Repositories/README.md,
+				Info.plist,
+				Models/Extensions/README.md,
+				Models/README.md,
+				Services/README.md,
+				ViewModels/README.md,
+				Views/AddViews/README.md,
+				Views/Exams/README.md,
+				Views/README.md,
+				Views/Start/README.md,
+				Views/Subjects/README.md,
+				Views/Tasks/README.md,
+				Views/Users/README.md,
+				Views/Utils/DesignSys/README.md,
+				Views/Utils/README.md,
+			);
+			target = 05896BCC2EA0282E00CAC6B9 /* StudIATask */;
+		};
+		05E7AB8D2F9D49EB00906816 /* Exceptions for "StudIATaskWidgets" folder in "StudIATaskWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				README.md,
+			);
+			target = 05E7AB722F9D49EA00906816 /* StudIATaskWidgetsExtension */;
+		};
+		05E7AB922F9D4AB600906816 /* Exceptions for "StudIATask" folder in "StudIATaskWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				AI/Models/PomodoroActivityAttributes.swift,
+			);
+			target = 05E7AB722F9D49EA00906816 /* StudIATaskWidgetsExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		05896BCF2EA0282E00CAC6B9 /* StudIATask */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				05896BF02EA0282F00CAC6B9 /* Exceptions for "StudIATask" folder in "StudIATask" target */,
+				05E7AB922F9D4AB600906816 /* Exceptions for "StudIATask" folder in "StudIATaskWidgetsExtension" target */,
+			);
+			path = StudIATask;
+			sourceTree = "<group>";
+		};
+		05896BE12EA0282F00CAC6B9 /* StudIATaskTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				057D0ABD2FA5062A001FB001 /* Exceptions for "StudIATaskTests" folder in "StudIATaskTests" target */,
+			);
+			path = StudIATaskTests;
+			sourceTree = "<group>";
+		};
+		05E7AB792F9D49EA00906816 /* StudIATaskWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				05E7AB8D2F9D49EB00906816 /* Exceptions for "StudIATaskWidgets" folder in "StudIATaskWidgetsExtension" target */,
+			);
+			path = StudIATaskWidgets;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		05896BCA2EA0282E00CAC6B9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				057D0ABC2FA50583001FB001 /* Network.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		05896BDB2EA0282F00CAC6B9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		05896BE52EA0282F00CAC6B9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		05E7AB702F9D49EA00906816 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				05E7AB782F9D49EA00906816 /* SwiftUI.framework in Frameworks */,
+				05E7AB762F9D49EA00906816 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		05896BC42EA0282E00CAC6B9 = {
+			isa = PBXGroup;
+			children = (
+				05896BCF2EA0282E00CAC6B9 /* StudIATask */,
+				05896BE12EA0282F00CAC6B9 /* StudIATaskTests */,
+				05E7AB792F9D49EA00906816 /* StudIATaskWidgets */,
+				05E7AB742F9D49EA00906816 /* Frameworks */,
+				05896BCE2EA0282E00CAC6B9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		05896BCE2EA0282E00CAC6B9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				05896BCD2EA0282E00CAC6B9 /* StudIATask.app */,
+				05896BDE2EA0282F00CAC6B9 /* StudIATaskTests.xctest */,
+				05896BE82EA0282F00CAC6B9 /* StudIATaskUITests.xctest */,
+				05E7AB732F9D49EA00906816 /* StudIATaskWidgetsExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		05E7AB742F9D49EA00906816 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				057D0ABB2FA50583001FB001 /* Network.framework */,
+				05E7AB752F9D49EA00906816 /* WidgetKit.framework */,
+				05E7AB772F9D49EA00906816 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		05896BCC2EA0282E00CAC6B9 /* StudIATask */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 05896BF12EA0282F00CAC6B9 /* Build configuration list for PBXNativeTarget "StudIATask" */;
+			buildPhases = (
+				05896BC92EA0282E00CAC6B9 /* Sources */,
+				05896BCA2EA0282E00CAC6B9 /* Frameworks */,
+				05896BCB2EA0282E00CAC6B9 /* Resources */,
+				05E7AB8E2F9D49EB00906816 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				05E7AB882F9D49EB00906816 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				05896BCF2EA0282E00CAC6B9 /* StudIATask */,
+			);
+			name = StudIATask;
+			packageProductDependencies = (
+			);
+			productName = StudIATask;
+			productReference = 05896BCD2EA0282E00CAC6B9 /* StudIATask.app */;
+			productType = "com.apple.product-type.application";
+		};
+		05896BDD2EA0282F00CAC6B9 /* StudIATaskTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 05896BF62EA0282F00CAC6B9 /* Build configuration list for PBXNativeTarget "StudIATaskTests" */;
+			buildPhases = (
+				05896BDA2EA0282F00CAC6B9 /* Sources */,
+				05896BDB2EA0282F00CAC6B9 /* Frameworks */,
+				05896BDC2EA0282F00CAC6B9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				05896BE02EA0282F00CAC6B9 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				05896BE12EA0282F00CAC6B9 /* StudIATaskTests */,
+			);
+			name = StudIATaskTests;
+			packageProductDependencies = (
+			);
+			productName = StudIATaskTests;
+			productReference = 05896BDE2EA0282F00CAC6B9 /* StudIATaskTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		05896BE72EA0282F00CAC6B9 /* StudIATaskUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 05896BF92EA0282F00CAC6B9 /* Build configuration list for PBXNativeTarget "StudIATaskUITests" */;
+			buildPhases = (
+				05896BE42EA0282F00CAC6B9 /* Sources */,
+				05896BE52EA0282F00CAC6B9 /* Frameworks */,
+				05896BE62EA0282F00CAC6B9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				05896BEA2EA0282F00CAC6B9 /* PBXTargetDependency */,
+			);
+			name = StudIATaskUITests;
+			packageProductDependencies = (
+			);
+			productName = StudIATaskUITests;
+			productReference = 05896BE82EA0282F00CAC6B9 /* StudIATaskUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		05E7AB722F9D49EA00906816 /* StudIATaskWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 05E7AB8A2F9D49EB00906816 /* Build configuration list for PBXNativeTarget "StudIATaskWidgetsExtension" */;
+			buildPhases = (
+				05E7AB6F2F9D49EA00906816 /* Sources */,
+				05E7AB702F9D49EA00906816 /* Frameworks */,
+				05E7AB712F9D49EA00906816 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				05E7AB792F9D49EA00906816 /* StudIATaskWidgets */,
+			);
+			name = StudIATaskWidgetsExtension;
+			packageProductDependencies = (
+			);
+			productName = StudIATaskWidgetsExtension;
+			productReference = 05E7AB732F9D49EA00906816 /* StudIATaskWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		05896BC52EA0282E00CAC6B9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2620;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					05896BCC2EA0282E00CAC6B9 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					05896BDD2EA0282F00CAC6B9 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 05896BCC2EA0282E00CAC6B9;
+					};
+					05896BE72EA0282F00CAC6B9 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 05896BCC2EA0282E00CAC6B9;
+					};
+					05E7AB722F9D49EA00906816 = {
+						CreatedOnToolsVersion = 26.2;
+					};
+				};
+			};
+			buildConfigurationList = 05896BC82EA0282E00CAC6B9 /* Build configuration list for PBXProject "StudIATask" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				ca,
+				es,
+			);
+			mainGroup = 05896BC42EA0282E00CAC6B9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 05896BCE2EA0282E00CAC6B9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				05896BCC2EA0282E00CAC6B9 /* StudIATask */,
+				05896BDD2EA0282F00CAC6B9 /* StudIATaskTests */,
+				05896BE72EA0282F00CAC6B9 /* StudIATaskUITests */,
+				05E7AB722F9D49EA00906816 /* StudIATaskWidgetsExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		05896BCB2EA0282E00CAC6B9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		05896BDC2EA0282F00CAC6B9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		05896BE62EA0282F00CAC6B9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		05E7AB712F9D49EA00906816 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		05896BC92EA0282E00CAC6B9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		05896BDA2EA0282F00CAC6B9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		05896BE42EA0282F00CAC6B9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		05E7AB6F2F9D49EA00906816 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		05896BE02EA0282F00CAC6B9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 05896BCC2EA0282E00CAC6B9 /* StudIATask */;
+			targetProxy = 05896BDF2EA0282F00CAC6B9 /* PBXContainerItemProxy */;
+		};
+		05896BEA2EA0282F00CAC6B9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 05896BCC2EA0282E00CAC6B9 /* StudIATask */;
+			targetProxy = 05896BE92EA0282F00CAC6B9 /* PBXContainerItemProxy */;
+		};
+		05E7AB882F9D49EB00906816 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 05E7AB722F9D49EA00906816 /* StudIATaskWidgetsExtension */;
+			targetProxy = 05E7AB872F9D49EB00906816 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		05896BF22EA0282F00CAC6B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = ICONO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = StudIATask/StudIATask.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LWBJ43MJR4;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StudIATask/Info.plist;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ribanezro.StudIATask;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		05896BF32EA0282F00CAC6B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = ICONO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = StudIATask/StudIATask.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LWBJ43MJR4;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StudIATask/Info.plist;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ribanezro.StudIATask;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		05896BF42EA0282F00CAC6B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = LWBJ43MJR4;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		05896BF52EA0282F00CAC6B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = LWBJ43MJR4;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		05896BF72EA0282F00CAC6B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LWBJ43MJR4;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ribanezro.StudIATaskTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StudIATask.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/StudIATask";
+			};
+			name = Debug;
+		};
+		05896BF82EA0282F00CAC6B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LWBJ43MJR4;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ribanezro.StudIATaskTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StudIATask.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/StudIATask";
+			};
+			name = Release;
+		};
+		05896BFA2EA0282F00CAC6B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LWBJ43MJR4;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ribanezro.StudIATaskUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = StudIATask;
+			};
+			name = Debug;
+		};
+		05896BFB2EA0282F00CAC6B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LWBJ43MJR4;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ribanezro.StudIATaskUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = StudIATask;
+			};
+			name = Release;
+		};
+		05E7AB8B2F9D49EB00906816 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LWBJ43MJR4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StudIATaskWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = StudIATaskWidgets;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ribanezro.StudIATask.StudIATaskWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		05E7AB8C2F9D49EB00906816 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LWBJ43MJR4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StudIATaskWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = StudIATaskWidgets;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ribanezro.StudIATask.StudIATaskWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		05896BC82EA0282E00CAC6B9 /* Build configuration list for PBXProject "StudIATask" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				05896BF42EA0282F00CAC6B9 /* Debug */,
+				05896BF52EA0282F00CAC6B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		05896BF12EA0282F00CAC6B9 /* Build configuration list for PBXNativeTarget "StudIATask" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				05896BF22EA0282F00CAC6B9 /* Debug */,
+				05896BF32EA0282F00CAC6B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		05896BF62EA0282F00CAC6B9 /* Build configuration list for PBXNativeTarget "StudIATaskTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				05896BF72EA0282F00CAC6B9 /* Debug */,
+				05896BF82EA0282F00CAC6B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		05896BF92EA0282F00CAC6B9 /* Build configuration list for PBXNativeTarget "StudIATaskUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				05896BFA2EA0282F00CAC6B9 /* Debug */,
+				05896BFB2EA0282F00CAC6B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		05E7AB8A2F9D49EB00906816 /* Build configuration list for PBXNativeTarget "StudIATaskWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				05E7AB8B2F9D49EB00906816 /* Debug */,
+				05E7AB8C2F9D49EB00906816 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 05896BC52EA0282E00CAC6B9 /* Project object */;
+}

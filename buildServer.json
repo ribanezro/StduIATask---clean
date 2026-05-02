@@ -1,0 +1,19 @@
+{
+	"name": "xcode build server",
+	"version": "1.3.0",
+	"bspVersion": "2.2.0",
+	"languages": [
+		"c",
+		"cpp",
+		"objective-c",
+		"objective-cpp",
+		"swift"
+	],
+	"argv": [
+		"/opt/homebrew/bin/xcode-build-server"
+	],
+	"workspace": "/Users/rafa/Documents/TFG/StudIATask-Front/StudIATask/StudIATask.xcodeproj/project.xcworkspace",
+	"build_root": "/Users/rafa/Library/Developer/Xcode/DerivedData/StudIATask-hhkxodhbyklhdfgghnioeyykejdk",
+	"scheme": "StudIATask",
+	"kind": "xcode"
+}
