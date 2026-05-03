@@ -1,7 +1,6 @@
 import Foundation
 import CoreData
 
-// MARK: - HolidayRepository
 
 final class HolidayRepository {
 
@@ -9,7 +8,6 @@ final class HolidayRepository {
     private let context = PersistenceController.shared.container.viewContext
     private init() {}
 
-    // MARK: - Escriptura
 
     @discardableResult
     func createHoliday(name: String, startDate: Date, endDate: Date,
@@ -26,7 +24,6 @@ final class HolidayRepository {
         return holiday
     }
 
-    // MARK: - Consultes
 
     func fetchAll() throws -> [HolidayEntity] {
         let request: NSFetchRequest<HolidayEntity> = HolidayEntity.fetchRequest()
@@ -52,7 +49,6 @@ final class HolidayRepository {
         return try context.fetch(request)
     }
 
-    // MARK: - Actualització
 
     func updateHoliday(_ holiday: HolidayEntity, name: String? = nil,
                        startDate: Date? = nil, endDate: Date? = nil,
@@ -65,7 +61,6 @@ final class HolidayRepository {
         NotificationCenter.default.post(name: .holidaysDidChange, object: nil)
     }
 
-    // MARK: - Eliminació
 
     func deleteHoliday(_ holiday: HolidayEntity) throws {
         context.delete(holiday)

@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - FormField
 
 struct FormField: View {
     let title: String
@@ -13,7 +12,6 @@ struct FormField: View {
     @EnvironmentObject private var theme: StudIATaskTheme
     @EnvironmentObject private var languageStore: LanguageStore
 
-    // MARK: - Body
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -40,7 +38,6 @@ struct FormField: View {
         }
     }
 
-    // MARK: - Seccions
 
     private var singleLineField: some View {
         ZStack(alignment: .leading) {

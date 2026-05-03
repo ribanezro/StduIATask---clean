@@ -1,6 +1,5 @@
 import Foundation
 
-// MARK: - UserLearningProfile
 
 struct UserLearningProfile: Codable {
     

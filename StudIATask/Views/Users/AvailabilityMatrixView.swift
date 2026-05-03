@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - AvailabilityMatrixView
 
 struct AvailabilityMatrixView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -239,7 +238,6 @@ struct AvailabilityMatrixView: View {
         }
     }
 
-    // MARK: - Accions
 
     private func loadUserAvailability() {
         userViewModel.loadUser()

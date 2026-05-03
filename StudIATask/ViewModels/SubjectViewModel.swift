@@ -2,12 +2,10 @@ import Foundation
 import Combine
 import CoreData
 
-// MARK: - SubjectViewModel
 
 @MainActor
 final class SubjectViewModel: ObservableObject {
 
-    // MARK: - Propietats
 
     @Published var subjects: [SubjectEntity] = []
     @Published var isLoading = false
@@ -15,7 +13,6 @@ final class SubjectViewModel: ObservableObject {
 
     private let repository = SubjectRepository.shared
 
-    // MARK: - Consultes
 
     func loadSubjects() {
         isLoading = true
@@ -28,7 +25,6 @@ final class SubjectViewModel: ObservableObject {
         isLoading = false
     }
 
-    // MARK: - Escriptura
 
     func addSubject(
         name: String,
@@ -47,7 +43,6 @@ final class SubjectViewModel: ObservableObject {
         loadSubjects()
     }
 
-    // MARK: - Eliminació
 
     func deleteSubject(_ subject: SubjectEntity) {
         do {

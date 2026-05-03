@@ -1,7 +1,6 @@
 import SwiftUI
 import PhotosUI
 
-// MARK: - EditProfileView
 
 struct EditProfileView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -9,7 +8,6 @@ struct EditProfileView: View {
     @StateObject private var userViewModel = UserViewModel()
     @Environment(\.dismiss) var dismiss
 
-    // MARK: - Propietats
 
     @State private var name = ""
     @State private var email = ""
@@ -32,7 +30,6 @@ struct EditProfileView: View {
         isValidEmail(email)
     }
 
-    // MARK: - Body
 
     var body: some View {
         ZStack {
@@ -269,7 +266,6 @@ struct EditProfileView: View {
         }
     }
 
-    // MARK: - Helpers
 
     private func loadUserData() {
         userViewModel.loadUser()

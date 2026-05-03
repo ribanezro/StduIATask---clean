@@ -1,11 +1,9 @@
 import Foundation
 import Combine
 
-// MARK: - BlockedTimeViewModel
 
 final class BlockedTimeViewModel: ObservableObject {
 
-    // MARK: - Propietats
 
     @Published var blockedTimes: [BlockedTimeEntity] = []
     @Published var isLoading     = false
@@ -14,14 +12,12 @@ final class BlockedTimeViewModel: ObservableObject {
     private let repository   = BlockedTimeRepository.shared
     private var cancellables = Set<AnyCancellable>()
 
-    // MARK: - Inicialització
 
     init() {
         setupNotifications()
         loadBlockedTimes()
     }
 
-    // MARK: - Configuració
 
     private func setupNotifications() {
         NotificationCenter.default.publisher(for: .blockedTimesDidChange)
@@ -29,7 +25,6 @@ final class BlockedTimeViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
-    // MARK: - Consultes
 
     func loadBlockedTimes() {
         isLoading = true
@@ -58,7 +53,6 @@ final class BlockedTimeViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Escriptura
 
     func addBlockedTime(name: String, date: Date, startTime: Date, endTime: Date,
                         notes: String? = nil) {
@@ -72,7 +66,6 @@ final class BlockedTimeViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Actualització
 
     func updateBlockedTime(_ blocked: BlockedTimeEntity, name: String? = nil, date: Date? = nil,
                            startTime: Date? = nil, endTime: Date? = nil, notes: String? = nil) {
@@ -85,7 +78,6 @@ final class BlockedTimeViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Eliminació
 
     func deleteBlockedTime(_ blocked: BlockedTimeEntity) {
         do {
@@ -96,7 +88,6 @@ final class BlockedTimeViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Helpers
 
     func getBlockedTimesFor(date: Date) -> [BlockedTimeEntity] {
         let calendar = Calendar.current

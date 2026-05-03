@@ -1,7 +1,6 @@
 import Foundation
 import CoreData
 
-// MARK: - SessionProposal
 
 struct SessionProposal {
     let subject:   SubjectEntity
@@ -12,7 +11,6 @@ struct SessionProposal {
     let desc:      String?
 }
 
-// MARK: - StudySessionRepository
 
 final class StudySessionRepository {
     static let shared = StudySessionRepository()
@@ -22,7 +20,6 @@ final class StudySessionRepository {
         PersistenceController.shared.container.viewContext
     }
 
-    // MARK: - Consultes
 
     func fetchAll() throws -> [StudySessionEntity] {
         let req = NSFetchRequest<StudySessionEntity>(entityName: "StudySessionEntity")
@@ -38,7 +35,6 @@ final class StudySessionRepository {
         try context.fetch(StudySessionEntity.weekFetchRequest(containing: date))
     }
 
-    // MARK: - Escriptura
 
     @discardableResult
     func add(
@@ -67,7 +63,6 @@ final class StudySessionRepository {
         return s
     }
 
-    // MARK: - Aplicació d'algorisme
 
     func applyAlgorithmResult(_ proposals: [SessionProposal]) {
         let now = Date()
@@ -115,7 +110,6 @@ final class StudySessionRepository {
         postChange()
     }
 
-    // MARK: - Eliminació
 
     func deleteAllSessions() {
         let sessReq = NSFetchRequest<StudySessionEntity>(entityName: "StudySessionEntity")
@@ -132,7 +126,6 @@ final class StudySessionRepository {
         postChange()
     }
 
-    // MARK: - Canvi d'estat
 
     func markCompleted(_ session: StudySessionEntity, actualDurationMinutes: Int? = nil) {
         session.markCompleted()
@@ -166,7 +159,6 @@ final class StudySessionRepository {
         postChange()
     }
 
-    // MARK: - Privat
 
     private func updateLearningProfile(
         for session: StudySessionEntity,

@@ -1,7 +1,6 @@
 import Foundation
 import CoreData
 
-// MARK: - Extensions
 
 extension Double {
     // Format hores amb un decimal fins a 100h, sense decimal per sobre.
@@ -11,7 +10,6 @@ extension Double {
 }
 
 extension StudySessionEntity {
-    // MARK: - Font de sessió
 
     enum SessionSource: String, CaseIterable {
         case manual    = "manual"
@@ -52,7 +50,6 @@ extension StudySessionEntity {
         return .skipped
     }
 
-    // MARK: - Mutació d'estat
 
     func markCompleted() {
         isCompleted = true

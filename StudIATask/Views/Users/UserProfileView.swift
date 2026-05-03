@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - UserProfileView
 
 struct UserProfileView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -179,7 +178,6 @@ struct UserProfileView: View {
     }
 }
 
-// MARK: - HeroProfileCard
 
 struct HeroProfileCard: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -267,7 +265,6 @@ struct HeroProfileCard: View {
     }
 }
 
-// MARK: - StatsGrid
 
 struct StatsGrid: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -293,7 +290,6 @@ struct StatsGrid: View {
     }
 }
 
-// MARK: - StatTile
 
 struct StatTile: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -326,7 +322,6 @@ struct StatTile: View {
     }
 }
 
-// MARK: - SettingsSectionsFixed
 
 struct SettingsSectionsFixed: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -539,7 +534,6 @@ struct SettingsSectionsFixed: View {
     }
 }
 
-// MARK: - SettingsSection
 
 struct SettingsSection<Content: View>: View {
     @EnvironmentObject private var theme: StudIATaskTheme

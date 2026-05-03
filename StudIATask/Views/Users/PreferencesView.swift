@@ -1,13 +1,11 @@
 import SwiftUI
 
-// MARK: - PreferencesView
 
 struct PreferencesView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
     @EnvironmentObject private var session: SessionViewModel
     @EnvironmentObject private var languageStore: LanguageStore
 
-    // MARK: - Propietats
 
     @State private var selectedLanguage: UserEntity.Language = .catalan
     @State private var selectedTheme: UserEntity.Theme = .auto
@@ -25,7 +23,6 @@ struct PreferencesView: View {
         self.isOnboarding = isOnboarding
     }
 
-    // MARK: - Body
 
     var body: some View {
         ZStack {
@@ -290,7 +287,6 @@ struct PreferencesView: View {
         }
     }
 
-    // MARK: - Helpers
 
     private func loadUserPreferences() {
         // Language and theme are always read from their persistent stores

@@ -1,19 +1,16 @@
 import Foundation
 import Security
 
-// MARK: - KeychainError
 
 enum KeychainError: Error {
     case saveFailed
     case loadFailed
 }
 
-// MARK: - KeychainService
 
 final class KeychainService {
     private static let service = "com.studiatask.anthropic"
 
-    // MARK: - Operacions
 
     static func save(key: String, value: String) throws {
         let data = Data(value.utf8)

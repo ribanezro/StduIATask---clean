@@ -1,11 +1,9 @@
 import SwiftUI
 import CoreData
 
-// MARK: - SubjectsHubView
 
 struct SubjectsHubView: View {
 
-    // MARK: - Propietats
 
     @StateObject private var viewModel = SubjectViewModel()
     @State private var showingAddSubject = false
@@ -22,7 +20,6 @@ struct SubjectsHubView: View {
         static let headerHeight: CGFloat = 120
     }
     
-    // MARK: - Body
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -76,7 +73,6 @@ struct SubjectsHubView: View {
         }
     }
     
-    // MARK: - Capçalera
 
     private var headerSection: some View {
         VStack(spacing: 16) {
@@ -145,7 +141,6 @@ struct SubjectsHubView: View {
         .padding(.horizontal, Design.padding)
     }
     
-    // MARK: - Graella
 
     private var subjectsGrid: some View {
         ScrollView {
@@ -168,7 +163,6 @@ struct SubjectsHubView: View {
         }
     }
     
-    // MARK: - Estat de càrrega
 
     private var loadingView: some View {
         VStack(spacing: 16) {
@@ -228,7 +222,6 @@ struct SubjectsHubView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
     
-    // MARK: - Propietats derivades
 
     private var filteredSubjects: [SubjectEntity] {
         let base = viewModel.subjects
@@ -252,7 +245,6 @@ private struct SelectedSubjectItem: Identifiable, Equatable {
     var id: String { objectID.uriRepresentation().absoluteString }
 }
 
-// MARK: - SubjectCard
 
 struct SubjectCard: View {
     let subject: SubjectEntity

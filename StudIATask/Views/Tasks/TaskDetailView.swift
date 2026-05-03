@@ -1,7 +1,6 @@
 import SwiftUI
 import CoreData
 
-// MARK: - TaskDetailView
 
 struct TaskDetailView: View {
     let task: TaskEntity
@@ -20,7 +19,6 @@ struct TaskDetailView: View {
         return set.sorted { ($0.startTime ?? .distantPast) < ($1.startTime ?? .distantPast) }
     }
 
-    // MARK: - Body
 
     var body: some View {
         let displayedTask = currentTask ?? task
@@ -82,7 +80,6 @@ struct TaskDetailView: View {
         }
     }
 
-    // MARK: - Seccions
 
     private func headerSection(_ task: TaskEntity) -> some View {
         VStack(spacing: 16) {
@@ -337,7 +334,6 @@ struct TaskDetailView: View {
         .padding(.top, 20)
     }
 
-    // MARK: - Helpers
 
     private func refetchCurrentTaskIfNeeded() {
         if let id = task.id, let fetched = TaskRepository.shared.fetchById(id) {
@@ -391,7 +387,6 @@ struct TaskDetailView: View {
     }
 }
 
-// MARK: - Preview
 
 #Preview {
     let theme = StudIATaskTheme.shared

@@ -2,7 +2,6 @@ import SwiftUI
 import Combine
 import CoreData
 
-// MARK: - HomeView
 
 struct HomeView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -22,7 +21,6 @@ struct HomeView: View {
 
     let timer = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
 
-    // MARK: - Helpers
 
     var greeting: String {
         let hour = Calendar.current.component(.hour, from: currentTime)
@@ -54,7 +52,6 @@ struct HomeView: View {
         return pomodoroVM.studySession?.objectID
     }
 
-    // MARK: - Body
 
     var body: some View {
         NavigationStack {
@@ -196,7 +193,6 @@ struct HomeView: View {
     }
 }
 
-// MARK: - Hero Header
 
 struct HeroHeader: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -259,7 +255,6 @@ struct HeroHeader: View {
     }
 }
 
-// MARK: - Today's Sessions Section
 
 struct TodaySessionsSection: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -311,7 +306,6 @@ struct TodaySessionsSection: View {
     }
 }
 
-// MARK: - Upcoming Deadlines Section
 
 struct UpcomingDeadlinesSection: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -356,7 +350,6 @@ struct UpcomingDeadlinesSection: View {
     }
 }
 
-// MARK: - DeadlineCard
 
 struct DeadlineCard: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -423,7 +416,6 @@ struct DeadlineCard: View {
     }
 }
 
-// MARK: - HomeTimelineItem
 
 struct HomeTimelineItem: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -539,7 +531,6 @@ struct HomeTimelineItem: View {
     }
 }
 
-// MARK: - Generate Schedule CTA
 
 struct GenerateScheduleCTA: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -585,7 +576,6 @@ struct GenerateScheduleCTA: View {
     }
 }
 
-// MARK: - NextSessionCard
 
 struct NextSessionCard: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -668,7 +658,6 @@ struct NextSessionCard: View {
     }
 }
 
-// MARK: - Active Pomodoro Bar
 
 struct ActivePomodoroBar: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -746,7 +735,6 @@ struct ActivePomodoroBar: View {
     }
 }
 
-// MARK: - Home Tasks Link Section
 
 struct HomeTasksLinkSection: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -807,7 +795,6 @@ struct HomeTasksLinkSection: View {
     }
 }
 
-// MARK: - Home Stats Section
 
 struct HomeStatsSection: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -862,7 +849,6 @@ struct HomeStatsSection: View {
     }
 }
 
-// MARK: - Today All Done View
 
 struct TodayAllDoneView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -902,7 +888,6 @@ struct TodayAllDoneView: View {
     }
 }
 
-// MARK: - Preview
 
 #Preview {
     NavigationStack {

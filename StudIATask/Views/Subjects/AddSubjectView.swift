@@ -1,10 +1,8 @@
 import SwiftUI
 
-// MARK: - AddSubjectView
 
 struct AddSubjectView: View {
 
-    // MARK: - Propietats
 
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -38,7 +36,6 @@ struct AddSubjectView: View {
         .yellow, .cyan, .mint, .indigo, .brown
     ]
 
-    // MARK: - Body
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -92,7 +89,6 @@ struct AddSubjectView: View {
         }
     }
 
-    // MARK: - Seccions
 
     private var mainContent: some View {
         ScrollView {
@@ -226,13 +222,11 @@ struct AddSubjectView: View {
         }
     }
 
-    // MARK: - Helpers
 
     private var isSaveDisabled: Bool {
         subjectName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
-    // MARK: - Accions
 
     private func handleSave() {
         let trimmedName = subjectName.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -267,7 +261,6 @@ struct AddSubjectView: View {
     }
 }
 
-// MARK: - CustomColorPickerSheet
 
 struct CustomColorPickerSheet: View {
     @Binding var selectedColor: Color
@@ -345,7 +338,6 @@ struct CustomColorPickerSheet: View {
     }
 }
 
-// MARK: - Preview
 
 #Preview {
     let theme = StudIATaskTheme.shared

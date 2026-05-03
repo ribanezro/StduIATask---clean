@@ -2,7 +2,6 @@ import Foundation
 import Combine
 import CoreData
 
-// MARK: - ScheduleError
 
 enum ScheduleError: LocalizedError, Equatable {
     case noTasks
@@ -21,7 +20,6 @@ enum ScheduleError: LocalizedError, Equatable {
     }
 }
 
-// MARK: - ScheduleComparison
 
 struct ScheduleComparison {
     struct SubjectDiff: Identifiable {
@@ -68,12 +66,10 @@ struct ScheduleComparison {
     }
 }
 
-// MARK: - ScheduleGeneratorViewModel
 
 @MainActor
 final class ScheduleGeneratorViewModel: ObservableObject {
 
-    // MARK: - Propietats
 
     @Published var isGenerating:    Bool               = false
     @Published var error:           ScheduleError?
@@ -86,7 +82,6 @@ final class ScheduleGeneratorViewModel: ObservableObject {
     private let holidayRepo = HolidayRepository.shared
     private let userRepo    = UserRepository.shared
 
-    // MARK: - Generació d'horari
 
     func generateSchedule(algorithm: ScheduleAlgorithm, horizonDays: Int = 14) async {
         guard !isGenerating else { return }

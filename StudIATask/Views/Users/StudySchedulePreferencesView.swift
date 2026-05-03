@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - StudySchedulePreferencesView
 
 struct StudySchedulePreferencesView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -241,7 +240,6 @@ struct StudySchedulePreferencesView: View {
         .onReceive(session.userViewModel.$user) { _ in load() }
     }
 
-    // MARK: - Sub-vistes
 
     @ViewBuilder
     private func prefCard<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
@@ -323,7 +321,6 @@ struct StudySchedulePreferencesView: View {
         }
     }
 
-    // MARK: - Càrrega i guardament
 
     private func load() {
         let prefs = session.userViewModel.user?.studyPreferences ?? .defaults

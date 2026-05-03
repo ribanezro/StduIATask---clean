@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - ColorPalette
 
 struct ColorPalette {
     let background: Color

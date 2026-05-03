@@ -20,7 +20,6 @@ struct ExamDetailView: View {
 
     private let design = DesignConstants.self
 
-    // MARK: - Derived helpers
 
     private var activeExam: ExamEntity { currentExam ?? exam }
 
@@ -33,7 +32,6 @@ struct ExamDetailView: View {
         return set.sorted { ($0.startTime ?? .distantPast) < ($1.startTime ?? .distantPast) }
     }
 
-    // MARK: - Body
 
     var body: some View {
         ScrollView {
@@ -79,7 +77,6 @@ struct ExamDetailView: View {
         }
     }
 
-    // MARK: - Header
 
     private var headerSection: some View {
         VStack(spacing: 12) {
@@ -131,7 +128,6 @@ struct ExamDetailView: View {
         .padding(.top, 20)
     }
 
-    // MARK: - Exam Status
 
     private var examStatusSection: some View {
         let (icon, title, subtitle, color) = examStatusContent()
@@ -191,7 +187,6 @@ struct ExamDetailView: View {
         }
     }
 
-    // MARK: - Info
 
     private var infoSection: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -221,7 +216,6 @@ struct ExamDetailView: View {
         }
     }
 
-    // MARK: - Study Sessions
 
     private var studySessionsSection: some View {
         let sessions = linkedSessions
@@ -310,7 +304,6 @@ struct ExamDetailView: View {
         }
     }
 
-    // MARK: - Notes
 
     private var notesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -368,7 +361,6 @@ struct ExamDetailView: View {
         }
     }
 
-    // MARK: - Grade
 
     private var gradeSection: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -432,7 +424,6 @@ struct ExamDetailView: View {
         }
     }
 
-    // MARK: - Subject
 
     private func subjectInfoSection(subject: SubjectEntity) -> some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -474,7 +465,6 @@ struct ExamDetailView: View {
         }
     }
 
-    // MARK: - Delete
 
     private var deleteButton: some View {
         Button(role: .destructive) {
@@ -492,7 +482,6 @@ struct ExamDetailView: View {
         .padding(.top, 20)
     }
 
-    // MARK: - Helpers
 
     private func reloadExam() {
         if let id = exam.id, let updated = ExamRepository.shared.fetchById(id) {
@@ -544,7 +533,6 @@ struct ExamDetailView: View {
     }
 }
 
-// MARK: - Study Session Row
 
 struct StudySessionRow: View {
     let session: StudySessionEntity

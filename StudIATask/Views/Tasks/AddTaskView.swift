@@ -1,11 +1,9 @@
 import SwiftUI
 import CoreData
 
-// MARK: - AddTaskView
 
 struct AddTaskView: View {
 
-    // MARK: - Propietats
 
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -36,7 +34,6 @@ struct AddTaskView: View {
     @State private var showDatePicker = false
     @State private var showDeleteConfirm = false
 
-    // MARK: - Constants de disseny
 
     struct Design {
         static let paddingHorizontal: CGFloat = DesignConstants.paddingHorizontal
@@ -47,7 +44,6 @@ struct AddTaskView: View {
         static let iconSize: CGFloat          = DesignConstants.iconSize
     }
     
-    // MARK: - Computed
     
     private var subjectColor: Color {
         guard let subject = selectedSubject,
@@ -63,7 +59,6 @@ struct AddTaskView: View {
         selectedSubject != nil
     }
     
-    // MARK: - Body
     
     var body: some View {
         ScrollView {
@@ -133,7 +128,6 @@ struct AddTaskView: View {
         }
     }
     
-    // MARK: - Header Icon
     
     private var headerIcon: some View {
         VStack(spacing: 8) {
@@ -154,7 +148,6 @@ struct AddTaskView: View {
         .padding(.bottom, 8)
     }
     
-    // MARK: - Sections
     
     private var basicInfoSection: some View {
         VStack(alignment: .leading, spacing: Design.fieldSpacing) {
@@ -538,7 +531,6 @@ struct AddTaskView: View {
         }
     }
     
-    // MARK: - Actions
     
     private func handleSave() {
         guard isFormValid, let subject = selectedSubject else {

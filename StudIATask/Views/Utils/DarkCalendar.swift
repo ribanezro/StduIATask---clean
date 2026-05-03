@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - DarkCalendarDatePicker
 
 struct DarkCalendarDatePicker: View {
     let title: String

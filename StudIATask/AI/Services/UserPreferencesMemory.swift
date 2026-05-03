@@ -1,6 +1,5 @@
 import Foundation
 
-// MARK: - UserPreferencesMemory
 
 @MainActor
 final class UserPreferencesMemory {
@@ -8,7 +7,6 @@ final class UserPreferencesMemory {
     private let defaultsKey = "studia_user_preferences"
     private init() {}
 
-    // MARK: - Escriptura
 
     func savePreference(key: String, value: String) {
         var prefs = loadRaw()
@@ -16,7 +14,6 @@ final class UserPreferencesMemory {
         UserDefaults.standard.set(prefs, forKey: defaultsKey)
     }
 
-    // MARK: - Lectura
 
     func getAllPreferences() -> String {
         let prefs = loadRaw()
@@ -24,7 +21,6 @@ final class UserPreferencesMemory {
         return prefs.sorted { $0.key < $1.key }.map { "• \($0.key): \($0.value)" }.joined(separator: "\n")
     }
 
-    // MARK: - Detecció automàtica
 
     func detectAndSave(from message: String, response: String) {
         let combined = (message + " " + response).lowercased()
@@ -78,7 +74,6 @@ final class UserPreferencesMemory {
         if combined.contains("descansos freqüents") || combined.contains("descansos frecuentes") { savePreference(key: "study_style", value: "Descansos freqüents") }
     }
 
-    // MARK: - Privat
 
     private func extractHour(from text: String) -> String? {
         let words = text.split(separator: " ").prefix(2)

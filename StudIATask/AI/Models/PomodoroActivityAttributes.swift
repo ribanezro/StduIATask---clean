@@ -1,12 +1,10 @@
 import ActivityKit
 import Foundation
 
-// MARK: - PomodoroActivityAttributes
 
 @available(iOS 16.2, *) // Live Activities no disponible en totes les versions de iOS
 struct PomodoroActivityAttributes: ActivityAttributes {
 
-    // MARK: - ContentState
 
     public struct ContentState: Codable, Hashable {
         var phase: PomodoroPhase
@@ -18,7 +16,6 @@ struct PomodoroActivityAttributes: ActivityAttributes {
     let subjectName: String
     let subjectColorHex: String
 
-    // MARK: - PomodoroPhase
 
     enum PomodoroPhase: String, Codable, Hashable {
         case working    = "working"

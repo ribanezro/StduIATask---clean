@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - AddHubView
 
 struct AddHubView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -73,7 +72,6 @@ struct AddHubView: View {
     }
 }
 
-// MARK: - AddOptionRow
 
 private struct AddOptionRow: View {
     let icon: String

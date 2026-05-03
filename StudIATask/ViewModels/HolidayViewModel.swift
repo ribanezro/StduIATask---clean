@@ -1,11 +1,9 @@
 import Foundation
 import Combine
 
-// MARK: - HolidayViewModel
 
 final class HolidayViewModel: ObservableObject {
 
-    // MARK: - Propietats
 
     @Published var holidays:     [HolidayEntity] = []
     @Published var isLoading     = false
@@ -14,14 +12,12 @@ final class HolidayViewModel: ObservableObject {
     private let repository   = HolidayRepository.shared
     private var cancellables = Set<AnyCancellable>()
 
-    // MARK: - Inicialització
 
     init() {
         setupNotifications()
         loadHolidays()
     }
 
-    // MARK: - Configuració
 
     private func setupNotifications() {
         NotificationCenter.default.publisher(for: .holidaysDidChange)
@@ -29,7 +25,6 @@ final class HolidayViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
-    // MARK: - Consultes
 
     func loadHolidays() {
         isLoading = true
@@ -50,7 +45,6 @@ final class HolidayViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Escriptura
 
     func addHoliday(name: String, startDate: Date, endDate: Date, notes: String? = nil) {
         do {
@@ -62,7 +56,6 @@ final class HolidayViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Actualització
 
     func updateHoliday(_ holiday: HolidayEntity, name: String? = nil,
                        startDate: Date? = nil, endDate: Date? = nil, notes: String? = nil) {
@@ -75,7 +68,6 @@ final class HolidayViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Eliminació
 
     func deleteHoliday(_ holiday: HolidayEntity) {
         do {
@@ -86,7 +78,6 @@ final class HolidayViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Helpers
 
     func isDateInHoliday(_ date: Date) -> Bool {
         holidays.contains {

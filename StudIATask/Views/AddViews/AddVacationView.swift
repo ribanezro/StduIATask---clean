@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - AddHolidayView
 
 struct AddHolidayView: View {
 
@@ -97,7 +96,6 @@ struct AddHolidayView: View {
         }
     }
 
-    // MARK: - Sections
 
     private var headerIcon: some View {
         VStack(spacing: 8) {
@@ -256,7 +254,6 @@ struct AddHolidayView: View {
         }
     }
 
-    // MARK: - Actions
 
     private func handleSave() {
         guard isFormValid else {

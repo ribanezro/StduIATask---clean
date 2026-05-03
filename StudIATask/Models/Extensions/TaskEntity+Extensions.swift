@@ -1,11 +1,9 @@
 import Foundation
 import CoreData
 
-// MARK: - Extensions
 
 extension TaskEntity {
 
-    // MARK: - Prioritat
 
     enum Priority: Int16, CaseIterable {
         case low    = 0
@@ -31,7 +29,6 @@ extension TaskEntity {
         var isHigh: Bool { self == .high }
     }
 
-    // MARK: - Estat
 
     enum Status: String, CaseIterable {
         case pending    = "pending"
@@ -61,7 +58,6 @@ extension TaskEntity {
         var isActive: Bool    { self == .inProgress || self == .pending }
     }
 
-    // MARK: - Tipus de tasca
 
     enum TaskType: String, CaseIterable {
         case study      = "study"
@@ -91,7 +87,6 @@ extension TaskEntity {
         }
     }
 
-    // MARK: - Propietats
 
     var priorityEnum: Priority { Priority(rawValue: priority) ?? .medium }
     var statusEnum:   Status   { Status(rawValue: status ?? "") ?? .pending }
@@ -160,7 +155,6 @@ extension TaskEntity {
         return "Due now!"
     }
 
-    // MARK: - Preview
 
     static func makePreview(
         name:           String   = "Estudiar Capítol 3",

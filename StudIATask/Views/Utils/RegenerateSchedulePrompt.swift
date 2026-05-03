@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - RegenerateSchedulePrompt
 
 /// Overlay no bloquejant que informa l'estudiant que l'horari pot estar desactualitzat.
 /// Apareix com a ZStack sobre ContentView sense bloquejar la navegació.
@@ -11,7 +10,6 @@ struct RegenerateSchedulePrompt: View {
     @EnvironmentObject private var theme: StudIATaskTheme
     @EnvironmentObject private var languageStore: LanguageStore
 
-    // MARK: - Body
 
     var body: some View {
         ZStack(alignment: .bottom) {

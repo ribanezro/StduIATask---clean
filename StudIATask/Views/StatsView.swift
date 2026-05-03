@@ -1,14 +1,12 @@
 import SwiftUI
 import Charts
 
-// MARK: - StatsView
 
 struct StatsView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
     @EnvironmentObject private var languageStore: LanguageStore
     @StateObject private var vm = StatsViewModel()
 
-    // MARK: - Body
 
     var body: some View {
         NavigationStack {
@@ -33,7 +31,6 @@ struct StatsView: View {
         }
     }
 
-    // MARK: - Seccions
 
     private var summaryGrid: some View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
@@ -173,7 +170,6 @@ struct StatsView: View {
         .padding(.vertical, 24)
     }
 
-    // MARK: - Helpers
 
     private func heatmapColor(for activity: StatsViewModel.DayActivity?) -> Color {
         heatmapColor(intensity: activity?.intensity ?? 0)
@@ -199,7 +195,6 @@ struct StatsView: View {
     }
 }
 
-// MARK: - StatsCard
 
 struct StatsCard<Content: View>: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -232,7 +227,6 @@ struct StatsCard<Content: View>: View {
     }
 }
 
-// MARK: - StatSummaryCard
 
 struct StatSummaryCard: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -273,7 +267,6 @@ struct StatSummaryCard: View {
     }
 }
 
-// MARK: - SubjectHoursRow
 
 private struct SubjectHoursRow: View {
     @EnvironmentObject private var theme: StudIATaskTheme

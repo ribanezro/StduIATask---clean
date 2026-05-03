@@ -1,6 +1,5 @@
 import Foundation
 
-// MARK: - BanditState
 
 struct BanditState: Codable {
     var Q: [String: Double] = [:]
@@ -8,8 +7,6 @@ struct BanditState: Codable {
     var N: Int = 0
 
     private static let defaultsKey = "banditSchedulerState_v1"
-
-    // MARK: - Persistència
 
     static func load() -> BanditState {
         guard let data = UserDefaults.standard.data(forKey: defaultsKey),
@@ -31,7 +28,6 @@ struct BanditState: Codable {
     }
 }
 
-// MARK: - BanditScheduler
 
 struct BanditScheduler {
 
@@ -40,7 +36,6 @@ struct BanditScheduler {
     private let explorationConstant: Double = 1.4
     private let rewardAlpha: Double = 0.3
 
-    // MARK: - Generació de pla
 
     func generatePlan(
         tasks: [SchedulerTask],
@@ -162,7 +157,6 @@ struct BanditScheduler {
         return sessions
     }
 
-    // MARK: - Actualització de recompensa
 
     func updateReward(subjectName: String, hour: Int, wasCompleted: Bool) {
         var state = BanditState.load()
@@ -177,7 +171,6 @@ struct BanditScheduler {
         state.save()
     }
 
-    // MARK: - UCB1
 
     private func ucb1Select(
         eligibleIndices: [Int],

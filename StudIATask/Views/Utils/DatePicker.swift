@@ -1,7 +1,6 @@
 import SwiftUI
 import UIKit
 
-// MARK: - GraphicalDatePicker
 
 struct GraphicalDatePicker: UIViewRepresentable {
     @Binding var selection: Date
@@ -55,7 +54,6 @@ struct GraphicalDatePicker: UIViewRepresentable {
     }
 }
 
-// MARK: - TimePicker
 
 struct TimePicker: UIViewRepresentable {
     @Binding var selection: Date

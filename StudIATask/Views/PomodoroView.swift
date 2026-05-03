@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - PomodoroView
 
 struct PomodoroView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -64,7 +63,6 @@ struct PomodoroView: View {
         }
     }
 
-    // MARK: - Subviews
 
     private var topBar: some View {
         HStack {
@@ -219,7 +217,6 @@ struct PomodoroView: View {
     }
 }
 
-// MARK: - Add Time Sheet
 
 extension PomodoroView {
     private var addTimeSheet: some View {
@@ -298,7 +295,6 @@ extension PomodoroView {
     }
 }
 
-// MARK: - Preview
 
 #Preview {
     let vm = PomodoroViewModel()

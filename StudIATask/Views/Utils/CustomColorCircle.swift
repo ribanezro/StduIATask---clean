@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - CustomColorCircle
 
 struct CustomColorCircle: View {
     let isCustomSelected: Bool

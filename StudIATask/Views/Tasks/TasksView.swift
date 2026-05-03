@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - TasksView
 
 struct TasksView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -30,7 +29,6 @@ struct TasksView: View {
 
     private var overdueCount: Int { vm.tasks.filter { $0.isActive && $0.isOverdue }.count }
 
-    // MARK: - Body
 
     var body: some View {
         ZStack {
@@ -72,7 +70,6 @@ struct TasksView: View {
         }
     }
 
-    // MARK: - Seccions
 
     private var filterPicker: some View {
         HStack(spacing: 0) {
@@ -157,14 +154,12 @@ struct TasksView: View {
     }
 }
 
-// MARK: - TaskRow
 
 struct TaskRow: View {
     @EnvironmentObject private var theme: StudIATaskTheme
     @EnvironmentObject private var languageStore: LanguageStore
     let task: TaskEntity
 
-    // MARK: - Propietats
 
     private var accent: Color {
         Color(hex: task.subject?.colorHex ?? "#FF6B35")
@@ -187,7 +182,6 @@ struct TaskRow: View {
         return "\(days)d"
     }
 
-    // MARK: - Body
 
     var body: some View {
         HStack(spacing: 12) {

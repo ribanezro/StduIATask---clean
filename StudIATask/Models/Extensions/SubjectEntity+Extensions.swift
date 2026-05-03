@@ -2,11 +2,9 @@ import Foundation
 import CoreData
 import SwiftUI
 
-// MARK: - Extensions
 
 extension SubjectEntity {
 
-    // MARK: - Dificultat
 
     enum Difficulty: String, CaseIterable {
         case easy     = "easy"
@@ -33,7 +31,6 @@ extension SubjectEntity {
         }
     }
 
-    // MARK: - Curs
 
     enum Year: Int, CaseIterable {
         case first  = 1
@@ -53,12 +50,10 @@ extension SubjectEntity {
         var isValid: Bool { rawValue > 0 && rawValue <= 4 }
     }
 
-    // MARK: - Color
 
     var color:    Color { Color(hex: colorHex ?? "#6645D6") }
     var hasColor: Bool  { !(colorHex?.isEmpty ?? true) }
 
-    // MARK: - Col·leccions
 
     var examsArray: [ExamEntity] {
         (exams as? Set<ExamEntity> ?? []).sorted {
@@ -72,7 +67,6 @@ extension SubjectEntity {
         }
     }
 
-    // MARK: - Estadístiques
 
     var averageGrade: Double? {
         let grades = examsArray.map { $0.grade }.filter { $0 > 0 }
@@ -103,7 +97,6 @@ extension SubjectEntity {
     var hasOverdueTasks: Bool { !overdueTasks.isEmpty }
     var hasTeacher:      Bool { !(teacher?.isEmpty ?? true) }
 
-    // MARK: - Finalització
 
     // isFinished persisted in UserDefaults because CoreData schema would require migration
     private static let finishedSubjectsKey = "com.studiatask.finishedSubjects"
@@ -126,7 +119,6 @@ extension SubjectEntity {
         examsArray.contains { ExamEntity.ExamType(rawValue: $0.type ?? "") == .final }
     }
 
-    // MARK: - Descripció
 
     // Used only in AI chat context (no languageStore access at model level)
     var infoFormatted: String {
@@ -137,7 +129,6 @@ extension SubjectEntity {
         return info.joined(separator: " · ")
     }
 
-    // MARK: - Preview
 
     static func makePreview(
         name:      String = "Programació",

@@ -1,6 +1,5 @@
 import Foundation
 
-// MARK: - ToolDefinitions
 
 struct ToolDefinitions {
     static let allTools: [[String: Any]] = [

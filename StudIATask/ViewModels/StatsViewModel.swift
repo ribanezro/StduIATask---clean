@@ -2,12 +2,10 @@ import Foundation
 import SwiftUI
 import Combine
 
-// MARK: - StatsViewModel
 
 @MainActor
 final class StatsViewModel: ObservableObject {
 
-    // MARK: - Propietats publicades
 
     @Published var totalHoursStudied:   Double = 0
     @Published var currentStreak:       Int    = 0
@@ -20,7 +18,6 @@ final class StatsViewModel: ObservableObject {
 
     @Published var isLoading = true
 
-    // MARK: - Models de dades
 
     struct SubjectHours: Identifiable {
         let id          = UUID()
@@ -56,7 +53,6 @@ final class StatsViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Càrrega
 
     func load() {
         let stats = DailyStatRepository.shared.fetchAll()
@@ -76,7 +72,6 @@ final class StatsViewModel: ObservableObject {
         isLoading = false
     }
 
-    // MARK: - Construcció de sèries
 
     private func buildSubjectHours(from stats: [DailyStatEntity]) {
         var map: [String: (hex: String, hours: Double)] = [:]

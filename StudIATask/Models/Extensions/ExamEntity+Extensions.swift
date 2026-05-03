@@ -1,11 +1,9 @@
 import Foundation
 import CoreData
 
-// MARK: - Extensions
 
 extension ExamEntity {
 
-    // MARK: - Tipus d'examen
 
     enum ExamType: String, CaseIterable {
         case partial   = "partial"
@@ -41,7 +39,6 @@ extension ExamEntity {
         var isPractical: Bool { self == .practical || self == .oral }
     }
 
-    // MARK: - Estat de nota
 
     enum GradeStatus: String, CaseIterable {
         case notGraded = "notGraded"
@@ -71,7 +68,6 @@ extension ExamEntity {
         var isFailed: Bool { self == .failed }
     }
 
-    // MARK: - Propietats
 
     var examTypeEnum: ExamType { ExamType(rawValue: type ?? "") ?? .other }
 
@@ -138,7 +134,6 @@ extension ExamEntity {
         return Self.timeFormatter.string(from: endHour)
     }
 
-    // MARK: - Qualificació
 
     var gradeStatus: GradeStatus {
         if grade <= 0  { return .notGraded }
@@ -153,7 +148,6 @@ extension ExamEntity {
     var hasLocation: Bool { !(location?.isEmpty ?? true) }
     var hasNotes:    Bool { !(notes?.isEmpty ?? true) }
 
-    // MARK: - Preview
 
     static func makePreview(
         name:     String   = "Matemàtiques Parcial",

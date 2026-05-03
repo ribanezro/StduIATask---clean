@@ -2,7 +2,6 @@ import WidgetKit
 import SwiftUI
 import ActivityKit
 
-// MARK: - Punt d'entrada
 
 @available(iOS 16.2, *)
 struct PomodoroLiveActivityWidget: Widget {
@@ -59,7 +58,6 @@ struct PomodoroLiveActivityWidget: Widget {
     }
 }
 
-// MARK: - Pantalla de bloqueig
 
 @available(iOS 16.2, *)
 private struct PomodoroLockScreenView: View {
@@ -116,7 +114,6 @@ private struct PomodoroLockScreenView: View {
     }
 }
 
-// MARK: - Dynamic Island expandida
 
 @available(iOS 16.2, *)
 private struct ExpandedLeadingView: View {
@@ -194,7 +191,6 @@ private struct ExpandedBottomView: View {
     }
 }
 
-// MARK: - Color(hex:)
 
 private extension Color {
     init(hex: String) {

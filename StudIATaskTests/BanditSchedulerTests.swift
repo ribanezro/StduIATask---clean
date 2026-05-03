@@ -15,7 +15,6 @@ final class BanditSchedulerTests: XCTestCase {
         super.tearDown()
     }
 
-    // MARK: - Helpers
 
     private func makeDate(daysFromNow days: Double, hour: Int = 12) -> Date {
         let base = Date(timeIntervalSinceNow: days * 86400)
@@ -42,7 +41,6 @@ final class BanditSchedulerTests: XCTestCase {
         BasicTimeSlot(id: UUID(), startDate: startDate, availableMinutes: minutes)
     }
 
-    // MARK: - Test 1: Empty inputs
 
     func testEmptyTasksReturnsEmpty() {
         let slot = makeSlot(startDate: Date(), minutes: 120)
@@ -54,7 +52,6 @@ final class BanditSchedulerTests: XCTestCase {
         XCTAssertTrue(scheduler.generatePlan(tasks: [task], slots: []).isEmpty)
     }
 
-    // MARK: - Test 2: Single task fits in slot
 
     func testSingleTaskSingleSlot() {
         let task = makeTask(deadline: makeDate(daysFromNow: 7), remaining: 60)
@@ -66,7 +63,6 @@ final class BanditSchedulerTests: XCTestCase {
         XCTAssertEqual(sessions[0].durationMinutes, 60)
     }
 
-    // MARK: - Test 3: MIN_SESSION floor — slot below 30 min is skipped
 
     func testSlotBelowMinSessionIsSkipped() {
         let task = makeTask(deadline: makeDate(daysFromNow: 3), remaining: 60)
@@ -76,7 +72,6 @@ final class BanditSchedulerTests: XCTestCase {
                       "Slot below MIN_SESSION (30 min) must be skipped")
     }
 
-    // MARK: - Test 4: MAX_SESSION cap — no single session exceeds 120 min
 
     func testMaxSessionCap() {
         let task = makeTask(deadline: makeDate(daysFromNow: 7), remaining: 180)
@@ -90,7 +85,6 @@ final class BanditSchedulerTests: XCTestCase {
         }
     }
 
-    // MARK: - Test 5: Daily cap is respected
 
     func testDailyCapIsRespected() {
         let today = Calendar.current.startOfDay(for: Date())
@@ -109,7 +103,6 @@ final class BanditSchedulerTests: XCTestCase {
                                   "Total minutes must not exceed maxDailyLoadMinutes (180); got \(total)")
     }
 
-    // MARK: - Test 6: Session start time is correctly offset within slot
 
     func testSessionStartTimeWithinSlot() {
         let slotStart = makeDate(daysFromNow: 1, hour: 10)
@@ -123,7 +116,6 @@ final class BanditSchedulerTests: XCTestCase {
                        "First session must start at slot.startDate")
     }
 
-    // MARK: - Test 7: Unexplored arm gets UCB1 = ∞ and is always picked first
 
     func testNewSubjectExploredBeforeKnown() {
         let deadline = makeDate(daysFromNow: 7)
@@ -147,7 +139,6 @@ final class BanditSchedulerTests: XCTestCase {
                        "Unexplored arm must be selected first (UCB1 = ∞)")
     }
 
-    // MARK: - Test 8: updateReward increases Q after completed session
 
     func testUpdateRewardCompletedIncreasesQ() {
         var state = BanditState()
@@ -164,7 +155,6 @@ final class BanditSchedulerTests: XCTestCase {
                              "Q must increase after a completed session (reward = 1.0)")
     }
 
-    // MARK: - Test 9: updateReward decreases Q after skipped session
 
     func testUpdateRewardSkippedDecreasesQ() {
         var state = BanditState()
@@ -181,7 +171,6 @@ final class BanditSchedulerTests: XCTestCase {
                           "Q must decrease after a skipped session (reward = 0.0)")
     }
 
-    // MARK: - Test 10: Task past the 2h-before-deadline cutoff is not scheduled
 
     func testTaskPastCutoffIsNotScheduled() {
         let deadline = Date(timeIntervalSinceNow: 60)

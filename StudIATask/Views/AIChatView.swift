@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - AIChatView
 
 struct AIChatView: View {
     var body: some View {

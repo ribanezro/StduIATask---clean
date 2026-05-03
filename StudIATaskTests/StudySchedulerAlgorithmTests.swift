@@ -17,7 +17,6 @@ final class StudySchedulerAlgorithmTests: XCTestCase {
         super.tearDown()
     }
 
-    // MARK: - Helpers
 
     private func makeDate(daysFromNow days: Double, hour: Int = 14) -> Date {
         let base = Date(timeIntervalSinceNow: days * 86400)
@@ -114,7 +113,6 @@ final class StudySchedulerAlgorithmTests: XCTestCase {
         )
     }
 
-    // MARK: - Test 1: Empty input → empty proposals + warning
 
     func testEmptyInputReturnsWarning() {
         let result = StudySchedulerAlgorithm.run(makeInput())
@@ -124,7 +122,6 @@ final class StudySchedulerAlgorithmTests: XCTestCase {
                        "Empty input must produce at least one warning")
     }
 
-    // MARK: - Test 2: Active task with future deadline → session generated
 
     func testActiveTaskGeneratesSession() {
         let subject = makeSubject()
@@ -136,7 +133,6 @@ final class StudySchedulerAlgorithmTests: XCTestCase {
         XCTAssertEqual(result.proposals.first?.subject.objectID, subject.objectID)
     }
 
-    // MARK: - Test 3: Completed task is skipped
 
     func testCompletedTaskIsSkipped() {
         let subject = makeSubject()
@@ -147,7 +143,6 @@ final class StudySchedulerAlgorithmTests: XCTestCase {
         XCTAssertTrue(result.proposals.isEmpty, "Completed task must not generate sessions")
     }
 
-    // MARK: - Test 4: Task with zero remaining hours is skipped
 
     func testTaskWithZeroRemainingIsSkipped() {
         let subject = makeSubject()
@@ -158,7 +153,6 @@ final class StudySchedulerAlgorithmTests: XCTestCase {
         XCTAssertTrue(result.proposals.isEmpty, "Task with 0 remaining hours must be skipped")
     }
 
-    // MARK: - Test 5: Overdue task is not scheduled
 
     func testExpiredTaskIsNotScheduled() {
         let subject = makeSubject()
@@ -169,7 +163,6 @@ final class StudySchedulerAlgorithmTests: XCTestCase {
         XCTAssertTrue(result.proposals.isEmpty, "Overdue task must not be scheduled")
     }
 
-    // MARK: - Test 6: Holiday blocks scheduling entirely
 
     func testHolidayDaysAreSkipped() {
         let subject = makeSubject()
@@ -183,7 +176,6 @@ final class StudySchedulerAlgorithmTests: XCTestCase {
         XCTAssertTrue(result.proposals.isEmpty, "No sessions must be placed on holiday days")
     }
 
-    // MARK: - Test 7: Daily study cap is respected per day
 
     func testDailyStudyCapIsRespected() {
         let subject = makeSubject()
@@ -208,7 +200,6 @@ final class StudySchedulerAlgorithmTests: XCTestCase {
         }
     }
 
-    // MARK: - Test 8: Pre-exam review is injected the day before the exam
 
     func testPreExamReviewInjected() {
         let subject = makeSubject()
@@ -229,7 +220,6 @@ final class StudySchedulerAlgorithmTests: XCTestCase {
                       "A session must exist on the day before the exam (pre-exam review)")
     }
 
-    // MARK: - Test 9: Each proposal duration ≥ minSessionMinutes
 
     func testAllSessionsDurationAboveMinimum() {
         let subject = makeSubject()
@@ -244,7 +234,6 @@ final class StudySchedulerAlgorithmTests: XCTestCase {
         }
     }
 
-    // MARK: - Test 10: Sessions respect the availability window
 
     func testSessionsAreWithinAvailabilityWindow() {
         let subject = makeSubject()

@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - UserDetailsView
 
 /// Vista d'onboarding per recollir les dades bàsiques de l'usuari (nom, email, universitat, grau).
 struct UserDetailsView: View {
@@ -9,7 +8,6 @@ struct UserDetailsView: View {
     @EnvironmentObject private var languageStore: LanguageStore
     @ObservedObject var userViewModel = UserViewModel()
 
-    // MARK: - Propietats
 
     @State private var name = ""
     @State private var email = ""
@@ -27,7 +25,6 @@ struct UserDetailsView: View {
         !university.trimmingCharacters(in: .whitespaces).isEmpty
     }
 
-    // MARK: - Body
 
     var body: some View {
         ZStack {
@@ -169,7 +166,6 @@ struct UserDetailsView: View {
         }
     }
 
-    // MARK: - Accions
 
     private func continueToNextStep() {
         let emailRegex = "[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
@@ -197,7 +193,6 @@ struct UserDetailsView: View {
     }
 }
 
-// MARK: - ImagePicker
 
 struct ImagePicker: UIViewControllerRepresentable {
     @Binding var image: UIImage?
@@ -232,7 +227,6 @@ struct ImagePicker: UIViewControllerRepresentable {
     }
 }
 
-// MARK: - Extensió de camp de text estilitzat
 
 extension View {
     func styledTextField(theme: StudIATaskTheme, isFocused: Bool) -> some View {

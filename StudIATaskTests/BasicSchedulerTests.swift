@@ -6,7 +6,6 @@ final class BasicSchedulerTests: XCTestCase {
 
     private let scheduler = BasicScheduler()
 
-    // MARK: - Helpers
 
     private func makeDate(daysFromNow days: Double) -> Date {
         Date(timeIntervalSinceNow: days * 86400)
@@ -34,7 +33,6 @@ final class BasicSchedulerTests: XCTestCase {
         BasicTimeSlot(id: UUID(), startDate: startDate, availableMinutes: available)
     }
 
-    // MARK: - Test 1: EDF ordering by deadline
 
     func testEDFSortByDeadline() {
         let near   = makeTask(deadline: makeDate(daysFromNow: 1))
@@ -48,7 +46,6 @@ final class BasicSchedulerTests: XCTestCase {
                        "Task with nearest deadline should be scheduled first")
     }
 
-    // MARK: - Test 2: Priority tiebreaker (same deadline)
 
     func testPriorityTiebreakerSameDeadline() {
         let sharedDeadline = makeDate(daysFromNow: 2)
@@ -63,7 +60,6 @@ final class BasicSchedulerTests: XCTestCase {
                        "Higher-priority task should be scheduled first when deadlines tie")
     }
 
-    // MARK: - Test 3: RemainingMinutes tiebreaker (same deadline and priority)
 
     func testRemainingMinutesTiebreakerSamePriority() {
         let sharedDeadline = makeDate(daysFromNow: 2)
@@ -78,7 +74,6 @@ final class BasicSchedulerTests: XCTestCase {
                        "Task with more remaining minutes should go first when deadline and priority tie")
     }
 
-    // MARK: - Test 4: Basic assignment (1 task, 1 slot, task fits)
 
     func testBasicAssignment() {
         let task = makeTask(deadline: makeDate(daysFromNow: 3), remaining: 90)
@@ -90,7 +85,6 @@ final class BasicSchedulerTests: XCTestCase {
         XCTAssertEqual(sessions[0].durationMinutes, 90)
     }
 
-    // MARK: - Test 5: MAX_SESSION cap (task > 120 min, single large slot)
 
     func testMaxSessionCap() {
         let task = makeTask(deadline: makeDate(daysFromNow: 3), remaining: 180)
@@ -103,7 +97,6 @@ final class BasicSchedulerTests: XCTestCase {
                        "Session duration must be capped at MAX_SESSION (120 min)")
     }
 
-    // MARK: - Test 6: MIN_SESSION floor (slot too short)
 
     func testMinSessionFloor() {
         let task = makeTask(deadline: makeDate(daysFromNow: 3), remaining: 60)
@@ -115,7 +108,6 @@ final class BasicSchedulerTests: XCTestCase {
                       "No session should be created when slot is below MIN_SESSION (30 min)")
     }
 
-    // MARK: - Test 7: Task spans multiple slots
 
     func testTaskSpansMultipleSlots() {
         let task  = makeTask(deadline: makeDate(daysFromNow: 5), remaining: 150)
@@ -133,7 +125,6 @@ final class BasicSchedulerTests: XCTestCase {
         XCTAssertEqual(sessions[1].durationMinutes, 60)
     }
 
-    // MARK: - Test 7b: MAX_SESSION split within a single large slot
 
     func testMaxSessionSplitInLargeSlot() {
         let task = makeTask(deadline: makeDate(daysFromNow: 3), remaining: 150)
@@ -146,7 +137,6 @@ final class BasicSchedulerTests: XCTestCase {
         XCTAssertEqual(sessions[1].durationMinutes, 30)
     }
 
-    // MARK: - Test 8: EDF ordering reflected in output with multiple tasks
 
     func testEDFOrderingInOutputWithMultipleTasks() {
         let urgentDeadline = makeDate(daysFromNow: 1)
@@ -168,7 +158,6 @@ final class BasicSchedulerTests: XCTestCase {
                           "Urgent task sessions must all appear before later task sessions")
     }
 
-    // MARK: - Test 9: Empty inputs
 
     func testEmptyTasksReturnsEmpty() {
         let slot = makeSlot(available: 120)
@@ -184,7 +173,6 @@ final class BasicSchedulerTests: XCTestCase {
         XCTAssertEqual(scheduler.generatePlan(tasks: [], slots: []).count, 0)
     }
 
-    // MARK: - Test 10: Insufficient slots (partial scheduling)
 
     func testInsufficientSlotsSchedulesPartially() {
         let task = makeTask(deadline: makeDate(daysFromNow: 3), remaining: 180)
@@ -196,7 +184,6 @@ final class BasicSchedulerTests: XCTestCase {
         XCTAssertEqual(sessions[0].durationMinutes, 60)
     }
 
-    // MARK: - Test 11: Task with remainingMinutes = 0 is skipped
 
     func testZeroRemainingMinutesTaskIsSkipped() {
         let done    = makeTask(deadline: makeDate(daysFromNow: 1), remaining: 0)
@@ -209,7 +196,6 @@ final class BasicSchedulerTests: XCTestCase {
         XCTAssertEqual(sessions[0].task.remainingMinutes, 60)
     }
 
-    // MARK: - Test 12: Session start times are correctly offset within a slot
 
     func testSessionStartTimesWithinSlot() {
         let slotStart = Date(timeIntervalSinceNow: 3600)

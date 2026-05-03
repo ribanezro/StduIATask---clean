@@ -1,7 +1,6 @@
 import Foundation
 import CoreData
 
-// MARK: - SubjectRepository
 
 final class SubjectRepository {
     static let shared = SubjectRepository()
@@ -13,7 +12,6 @@ final class SubjectRepository {
         case deleteFailed(Error)
     }
 
-    // MARK: - Consultes
 
     func fetchAll() throws -> [SubjectEntity] {
         let request: NSFetchRequest<SubjectEntity> = SubjectEntity.fetchRequest()
@@ -29,7 +27,6 @@ final class SubjectRepository {
         try? context.existingObject(with: objectID) as? SubjectEntity
     }
 
-    // MARK: - Escriptura
 
     func add(
         name: String,
@@ -67,7 +64,6 @@ final class SubjectRepository {
         save()
     }
 
-    // MARK: - Eliminació
 
     func delete(_ subject: SubjectEntity) throws {
         context.delete(subject)
@@ -79,7 +75,6 @@ final class SubjectRepository {
         save()
     }
 
-    // MARK: - Persistència
 
     private func save() {
         try? context.save()

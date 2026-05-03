@@ -4,12 +4,10 @@ import SwiftUI
 import AudioToolbox
 import ActivityKit
 
-// MARK: - PomodoroViewModel
 
 @MainActor
 final class PomodoroViewModel: ObservableObject {
 
-    // MARK: - Phase
 
     enum Phase: Equatable {
         case idle
@@ -19,7 +17,6 @@ final class PomodoroViewModel: ObservableObject {
         case complete
     }
 
-    // MARK: - Propietats
 
     @Published var phase: Phase = .idle
     @Published var timeRemaining: Int = 0
@@ -43,7 +40,6 @@ final class PomodoroViewModel: ObservableObject {
     private(set) var studySession: StudySessionEntity?
     private var prefs: StudyPreferences = .defaults
 
-    // MARK: - Propietats derivades
 
     var progress: Double {
         guard totalTime > 0 else { return 0 }
@@ -83,7 +79,6 @@ final class PomodoroViewModel: ObservableObject {
 
     var totalPomodoros: Int { prefs.pomodoroSessionsBeforeLongBreak }
 
-    // MARK: - Cicle de vida
 
     func start(session: StudySessionEntity, prefs: StudyPreferences) {
         self.studySession = session
@@ -168,7 +163,6 @@ final class PomodoroViewModel: ObservableObject {
         studySession = nil
     }
 
-    // MARK: - Control de fase
 
     private func beginWorkPhase() {
         phase = .working
@@ -244,7 +238,6 @@ final class PomodoroViewModel: ObservableObject {
         return remaining.isEmpty
     }
 
-    // MARK: - Àudio
 
     private func playAlarm() {
         AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
@@ -253,7 +246,6 @@ final class PomodoroViewModel: ObservableObject {
         gen.notificationOccurred(.success)
     }
 
-    // MARK: - Live Activity
 
     @available(iOS 16.2, *)
     private func startLiveActivity() {
@@ -313,7 +305,6 @@ final class PomodoroViewModel: ObservableObject {
         liveActivity = nil
     }
 
-    // MARK: - Background
 
     private func setupBackgroundHandling() {
         backgroundObserver = NotificationCenter.default

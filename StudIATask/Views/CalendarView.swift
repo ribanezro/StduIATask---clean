@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - CalendarView
 
 struct CalendarView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -156,7 +155,6 @@ struct CalendarView: View {
         }
     }
 
-    // MARK: - Selecció d'events
 
     private func handleEventTap(_ event: UnifiedEvent) {
         switch event.type {
@@ -179,7 +177,6 @@ struct CalendarView: View {
         }
     }
 
-    // MARK: - Càrrega d'events
 
     private func fetchDayEvents(for date: Date) {
         let calendar = Calendar.current
@@ -227,7 +224,6 @@ struct CalendarView: View {
         dayEvents = (taskEvents + examEvents + sessionEvents).sorted { $0.time < $1.time }
     }
 
-    // MARK: - Format de data
 
     private func formattedFullDate(_ date: Date) -> String {
         let df = DateFormatter()
@@ -261,13 +257,11 @@ struct CalendarView: View {
     }
 }
 
-// MARK: - CalendarMode
 
 private enum CalendarMode: CaseIterable {
     case day, week, month
 }
 
-// MARK: - MonthCalendarCard
 
 private struct MonthCalendarCard: View {
     @Binding var monthAnchor: Date
@@ -370,7 +364,6 @@ private struct MonthCalendarCard: View {
     }
 }
 
-// MARK: - DayCell
 
 private struct DayCell: View {
     let date: Date
@@ -403,7 +396,6 @@ private struct DayCell: View {
     }
 }
 
-// MARK: - WeekStripCard
 
 private struct WeekStripCard: View {
     @Binding var selectedDate: Date
@@ -460,7 +452,6 @@ private struct WeekStripCard: View {
     }
 }
 
-// MARK: - WeekDayPill
 
 private struct WeekDayPill: View {
     let date: Date
@@ -501,7 +492,6 @@ private struct WeekDayPill: View {
     }
 }
 
-// MARK: - UnifiedEvent
 
 enum EventType {
     case task
@@ -538,7 +528,6 @@ struct UnifiedEvent: Identifiable {
     }
 }
 
-// MARK: - EventCard
 
 private struct EventCard: View {
     let event: UnifiedEvent
@@ -592,7 +581,6 @@ private struct EventCard: View {
     }
 }
 
-// MARK: - EmptyAgendaCard
 
 private struct EmptyAgendaCard: View {
     @EnvironmentObject private var theme: StudIATaskTheme

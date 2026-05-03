@@ -1,10 +1,8 @@
 import SwiftUI
 
-// MARK: - RootView
 
 struct RootView: View {
 
-    // MARK: - Propietats
 
     @EnvironmentObject private var session:       SessionViewModel
     @EnvironmentObject private var scheduleVM:    StudySessionViewModel
@@ -13,7 +11,6 @@ struct RootView: View {
     @EnvironmentObject private var appState:      AppState
     @Environment(\.colorScheme) private var colorScheme
 
-    // MARK: - Body
 
     var body: some View {
         ZStack {
@@ -77,7 +74,6 @@ struct RootView: View {
         }
     }
 
-    // MARK: - Privat
 
     private var preferredColorScheme: ColorScheme? {
         switch session.userViewModel.currentTheme {

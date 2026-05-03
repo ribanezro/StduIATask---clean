@@ -1,11 +1,9 @@
 import Foundation
 import Combine
 
-// MARK: - TaskViewModel
 
 final class TaskViewModel: ObservableObject {
 
-    // MARK: - Propietats
 
     @Published var tasks:        [TaskEntity] = []
     @Published var isLoading     = false
@@ -14,7 +12,6 @@ final class TaskViewModel: ObservableObject {
 
     private let repository = TaskRepository.shared
 
-    // MARK: - Consultes
 
     func loadTasks() {
         isLoading = true
@@ -48,7 +45,6 @@ final class TaskViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Escriptura
 
     func addTask(
         name: String,
@@ -68,7 +64,6 @@ final class TaskViewModel: ObservableObject {
         ScheduleChangeDetector.shared.reportChange(.taskAdded(name))
     }
 
-    // MARK: - Actualització
 
     func updateTask(
         _ task: TaskEntity,
@@ -109,7 +104,6 @@ final class TaskViewModel: ObservableObject {
         if let subject = task.subject { loadTasks(for: subject) } else { loadTasks() }
     }
 
-    // MARK: - Eliminació
 
     func deleteTask(_ task: TaskEntity) {
         let subject = task.subject
@@ -119,7 +113,6 @@ final class TaskViewModel: ObservableObject {
         ScheduleChangeDetector.shared.reportChange(.taskDeleted(name))
     }
 
-    // MARK: - Propietats derivades
 
     var tasksCount:               Int          { tasks.count }
     var completedTasksCount:      Int          { tasks.filter { $0.statusEnum == .completed }.count }

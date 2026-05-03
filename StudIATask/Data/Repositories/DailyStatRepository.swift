@@ -1,7 +1,6 @@
 import Foundation
 import CoreData
 
-// MARK: - DailyStatRepository
 
 final class DailyStatRepository {
     static let shared = DailyStatRepository()
@@ -11,7 +10,6 @@ final class DailyStatRepository {
         PersistenceController.shared.container.viewContext
     }
 
-    // MARK: - Consultes
 
     func fetchAll() -> [DailyStatEntity] {
         let req = NSFetchRequest<DailyStatEntity>(entityName: "DailyStatEntity")
@@ -19,7 +17,6 @@ final class DailyStatRepository {
         return (try? context.fetch(req)) ?? []
     }
 
-    // MARK: - Escriptura
 
     func record(sessionDate: Date, subjectName: String, colorHex: String, minutes: Int) {
         guard minutes > 0 else { return }

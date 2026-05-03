@@ -1,7 +1,6 @@
 import Foundation
 import Combine
 
-// MARK: - Enums de navegació
 
 enum OnboardingStep {
     case details
@@ -15,11 +14,9 @@ enum RootViewState {
     case loggedIn
 }
 
-// MARK: - SessionViewModel
 
 final class SessionViewModel: ObservableObject {
 
-    // MARK: - Propietats
 
     @Published var rootState:      RootViewState  = .splash
     @Published var onboardingStep: OnboardingStep = .details
@@ -31,11 +28,9 @@ final class SessionViewModel: ObservableObject {
     private let userRepository = UserRepository.shared
     private var cancellables   = Set<AnyCancellable>()
 
-    // MARK: - Inicialització
 
     init() { setupBindings() }
 
-    // MARK: - Configuració
 
     private func setupBindings() {
         userRepository.$user
@@ -43,7 +38,6 @@ final class SessionViewModel: ObservableObject {
             .assign(to: &$currentUser)
     }
 
-    // MARK: - Autenticació
 
     func checkIfUserLoggedIn() {
         isLoading = true

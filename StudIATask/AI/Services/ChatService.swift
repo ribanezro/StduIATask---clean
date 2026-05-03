@@ -3,7 +3,6 @@ import NaturalLanguage
 import Observation
 import WidgetKit
 
-// MARK: - ChatService
 
 @MainActor
 @Observable

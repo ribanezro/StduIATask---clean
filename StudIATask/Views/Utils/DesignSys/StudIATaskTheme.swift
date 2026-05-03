@@ -1,7 +1,6 @@
 import SwiftUI
 import Combine
 
-// MARK: - StudIATaskTheme
 
 final class StudIATaskTheme: ObservableObject {
     static let shared = StudIATaskTheme()
@@ -10,7 +9,6 @@ final class StudIATaskTheme: ObservableObject {
 
     private static let storageKey = "app.theme"
 
-    // MARK: - Propietats
 
     static let light = ColorPalette(
         background:     Color(red: 0.996, green: 0.964, blue: 0.933),
@@ -34,7 +32,6 @@ final class StudIATaskTheme: ObservableObject {
         accent:         Color(red: 1.0, green: 0.65, blue: 0.25)
     )
 
-    // MARK: - Inicialització
 
     init() {
         let stored = UserDefaults.standard.string(forKey: Self.storageKey)
@@ -42,7 +39,6 @@ final class StudIATaskTheme: ObservableObject {
         palette = stored == .dark ? Self.dark : Self.light
     }
 
-    // MARK: - Helpers
 
     var storedTheme: UserEntity.Theme {
         UserDefaults.standard.string(forKey: Self.storageKey)

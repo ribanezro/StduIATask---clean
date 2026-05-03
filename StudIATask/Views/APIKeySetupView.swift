@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - APIKeySetupView
 
 struct APIKeySetupView: View {
     @EnvironmentObject private var appState: AppState

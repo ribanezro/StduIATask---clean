@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - AddBlockedTimeView
 
 struct AddBlockedTimeView: View {
 

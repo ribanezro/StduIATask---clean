@@ -2,11 +2,9 @@ import Foundation
 import CoreData
 import SwiftUI
 
-// MARK: - Extensions
 
 extension UserEntity {
 
-    // MARK: - Idioma
 
     enum Language: String, CaseIterable {
         case catalan = "ca"
@@ -32,7 +30,6 @@ extension UserEntity {
         var isDefault: Bool { self == .catalan }
     }
 
-    // MARK: - Titulació
 
     enum DegreeType: String, CaseIterable {
         case bachelor  = "bachelor"
@@ -56,7 +53,6 @@ extension UserEntity {
         }
     }
 
-    // MARK: - Tema
 
     enum Theme: String, CaseIterable {
         case light = "light"
@@ -80,7 +76,6 @@ extension UserEntity {
         }
     }
 
-    // MARK: - Propietats
 
     var languageEnum: Language { Language(rawValue: language ?? "ca") ?? .catalan }
     var degreeEnum:   DegreeType { DegreeType(rawValue: degree ?? "") ?? .bachelor }
@@ -88,7 +83,6 @@ extension UserEntity {
     func setLanguage(_ lang: Language) { language = lang.rawValue }
     func setDegree(_ deg: DegreeType)  { degree   = deg.rawValue }
 
-    // MARK: - Col·leccions
 
     var subjectsArray: [SubjectEntity] {
         guard let context = managedObjectContext else { return [] }
@@ -107,7 +101,6 @@ extension UserEntity {
         return (try? context.fetch(TaskEntity.fetchRequest())) ?? []
     }
 
-    // MARK: - Tasques
 
     var completedTasks: [TaskEntity] { allTasks.filter { $0.status == "completed" } }
 
@@ -143,7 +136,6 @@ extension UserEntity {
         return (Double(completedTasksCount) / Double(total)) * 100
     }
 
-    // MARK: - Exàmens
 
     var upcomingExams: [ExamEntity] {
         let now = Date()
@@ -164,7 +156,6 @@ extension UserEntity {
 
     var averageGradeFormatted: String { String(format: "%.2f", averageGradeAllExams) }
 
-    // MARK: - Perfil
 
     var hoursStudiedFormatted: String { String(format: "%.0fh", hoursStudiedTotal) }
 
@@ -185,7 +176,6 @@ extension UserEntity {
         ].joined(separator: " · ")
     }
 
-    // MARK: - Preferències
 
     var currentTheme: Theme {
         if let preferencesJSON,
@@ -199,7 +189,6 @@ extension UserEntity {
     var hasPreferences:  Bool { !(preferencesJSON?.isEmpty ?? true) }
     var hasAvailability: Bool { !(availabilityJSON?.isEmpty ?? true) }
 
-    // MARK: - Dashboard
 
     var dashboardSummary: DashboardSummary {
         DashboardSummary(
@@ -223,7 +212,6 @@ extension UserEntity {
         let hoursStudied:         Double
     }
 
-    // MARK: - Preview
 
     static func makePreview(
         name:       String = "Joan Garcia",

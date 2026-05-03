@@ -6,7 +6,6 @@ final class IntelligentSchedulerTests: XCTestCase {
 
     private let scheduler = IntelligentScheduler()
 
-    // MARK: - Helpers
 
     private func makeDate(daysFromNow days: Double, hour: Int = 12) -> Date {
         let base = Date(timeIntervalSinceNow: days * 86400)
@@ -44,7 +43,6 @@ final class IntelligentSchedulerTests: XCTestCase {
         )
     }
 
-    // MARK: - Test 1: Base score ≥ 0.85 (deadline <24 h + exam same day)
 
     func testBaseScoreHighUrgencyWithExamProximity() {
         let now = Date()
@@ -69,7 +67,6 @@ final class IntelligentSchedulerTests: XCTestCase {
             "Score should be ≥ 0.85 for a task due in <24h with an exam the same day; got \(score)")
     }
 
-    // MARK: - Test 2: Energy adjustment favours high-productivity slots for hard tasks
 
     func testEnergyAdjustmentHighProductivityHardTask() {
         let task = makeTask(deadline: makeDate(daysFromNow: 5), priority: 3)
@@ -93,7 +90,6 @@ final class IntelligentSchedulerTests: XCTestCase {
             "Hard task in high-productivity slot should score higher than in low-productivity slot")
     }
 
-    // MARK: - Test 3: Variety penalty after 2 consecutive same-subject sessions
 
     func testVarietyPenaltyAfterTwoConsecutiveSameSub() {
         let subject = "History"
@@ -112,7 +108,6 @@ final class IntelligentSchedulerTests: XCTestCase {
             "Third consecutive same-subject session should receive -0.25 variety penalty")
     }
 
-    // MARK: - Test 4: Daily cap — no sessions generated once 360 min is consumed
 
     func testDailyCapBlocksSessionsAfter360Min() {
         let today = Calendar.current.startOfDay(for: Date())
@@ -143,7 +138,6 @@ final class IntelligentSchedulerTests: XCTestCase {
             "Scheduler must not plan more than 360 min per day; got \(totalMinutes)")
     }
 
-    // MARK: - Test 5: Profile avgActualDuration caps session length for that subject
 
     func testAvgActualDurationCapsSessions() {
         let subject = "Chemistry"
@@ -166,7 +160,6 @@ final class IntelligentSchedulerTests: XCTestCase {
         }
     }
 
-    // MARK: - Test 6: Profile update — productivity at hour increases after completed session
 
     func testProfileUpdateIncreasesProductivityOnCompletion() {
         var profile = UserLearningProfile.defaults
@@ -184,7 +177,6 @@ final class IntelligentSchedulerTests: XCTestCase {
             "Productivity at hour \(hour) should increase after a completed session")
     }
 
-    // MARK: - Test 7: Empty profile — algorithm runs and produces sessions using 0.5 defaults
 
     func testEmptyProfileUsesDefaultsAndProducesSessions() {
         let profile = UserLearningProfile.defaults
@@ -205,7 +197,6 @@ final class IntelligentSchedulerTests: XCTestCase {
             "Scheduler with empty profile should still generate sessions using 0.5 defaults")
     }
 
-    // MARK: - Test 8: Exam proximity causes urgent subject to be scheduled first
 
     func testExamProximityCausesUrgentSubjectFirst() {
         let today = Calendar.current.startOfDay(for: Date())

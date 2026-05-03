@@ -1,7 +1,6 @@
 import Foundation
 import CoreData
 
-// MARK: - ExamRepository
 
 final class ExamRepository {
     static let shared = ExamRepository()
@@ -11,7 +10,6 @@ final class ExamRepository {
         PersistenceController.shared.container.viewContext
     }
 
-    // MARK: - Escriptura
 
     @discardableResult
     func add(
@@ -41,7 +39,6 @@ final class ExamRepository {
         return exam
     }
 
-    // MARK: - Actualització
 
     func update(
         exam: ExamEntity,
@@ -65,14 +62,12 @@ final class ExamRepository {
         save()
     }
 
-    // MARK: - Eliminació
 
     func delete(_ exam: ExamEntity) {
         context.delete(exam)
         save()
     }
 
-    // MARK: - Consultes
 
     func fetchAll(for subject: SubjectEntity? = nil) -> [ExamEntity] {
         let request = ExamEntity.fetchRequest()
@@ -88,7 +83,6 @@ final class ExamRepository {
         return try? context.fetch(request).first
     }
 
-    // MARK: - Persistència
 
     private func save() {
         PersistenceController.shared.save()

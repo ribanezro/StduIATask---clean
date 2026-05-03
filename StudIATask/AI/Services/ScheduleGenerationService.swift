@@ -2,7 +2,6 @@ import Foundation
 import CoreData
 import Network
 
-// MARK: - Models de resposta
 
 struct ClaudeScheduleSession: Codable {
     let subjectName: String
@@ -21,14 +20,12 @@ struct ClaudeScheduleResponse: Codable {
     let warnings: [String]
 }
 
-// MARK: - ScheduleGenerationService
 
 @MainActor
 final class ScheduleGenerationService {
     static let shared = ScheduleGenerationService()
     private init() {}
 
-    // MARK: - Generació via IA
 
     func generate(daysAhead: Int) async throws -> String {
         let subjects = (try? SubjectRepository.shared.fetchAll()) ?? []
@@ -312,7 +309,6 @@ CRITICAL RULE: The user has provided their exact weekly availability in the week
         return result
     }
 
-    // MARK: - Fallback local
 
     func generateFallback(daysAhead: Int) -> String {
         let tasks = TaskRepository.shared.fetchAll()
@@ -341,7 +337,6 @@ CRITICAL RULE: The user has provided their exact weekly availability in the week
         return summary
     }
 
-    // MARK: - Punt d'entrada
 
     func generateBest(daysAhead: Int) async -> String {
         guard AnthropicService.shared.hasAPIKey else {

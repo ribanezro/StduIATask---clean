@@ -1,6 +1,5 @@
 import Foundation
 
-// MARK: - SchedulerTask
 
 struct SchedulerTask {
     let id: UUID
@@ -30,7 +29,6 @@ struct SchedulerTask {
     }
 }
 
-// MARK: - BasicTimeSlot
 
 struct BasicTimeSlot {
     let id: UUID
@@ -51,7 +49,6 @@ struct BasicTimeSlot {
     }
 }
 
-// MARK: - StudySession
 
 struct StudySession {
     let task: SchedulerTask
@@ -60,14 +57,12 @@ struct StudySession {
     let startDate: Date
 }
 
-// MARK: - BasicScheduler
 
 struct BasicScheduler {
 
     private let minSession = 30
     private let maxSession = 120
 
-    // MARK: - Generació de pla
 
     func generatePlan(tasks: [SchedulerTask], slots: [BasicTimeSlot]) -> [StudySession] {
         guard !tasks.isEmpty, !slots.isEmpty else { return [] }
@@ -78,7 +73,6 @@ struct BasicScheduler {
         return assignSessions(sortedTasks: sortedTasks, slots: &workingSlots)
     }
 
-    // MARK: - Privat
 
     private func sortTasks(_ tasks: [SchedulerTask]) -> [SchedulerTask] {
         tasks.sorted { a, b in

@@ -33,7 +33,6 @@ struct SubjectDetailView: View {
         ZStack {
             ScrollView {
                 VStack(spacing: 24) {
-                    // MARK: - Header
                     VStack(spacing: 16) {
                         ZStack(alignment: .bottomTrailing) {
                             Circle()
@@ -98,7 +97,6 @@ struct SubjectDetailView: View {
                     // Task List Section
                     taskListSection
 
-                    // MARK: - Action buttons
                     VStack(spacing: 10) {
                         // Add button → custom AddMenu overlay
                         Button {
@@ -238,7 +236,6 @@ struct SubjectDetailView: View {
             }
             .onAppear { refetchSubject() }
 
-            // MARK: - Subject Add Menu overlay
             SubjectAddMenuOverlay(
                 isPresented: $showAddMenu,
                 onAddExam: {
@@ -253,7 +250,6 @@ struct SubjectDetailView: View {
             .environmentObject(theme)
             .zIndex(10)
 
-            // MARK: - Mark Subject Finished overlay
             SubjectFinishedOverlay(
                 isPresented: $showFinishOverlay,
                 subjectName: currentSubject?.name ?? "",
@@ -284,7 +280,6 @@ struct SubjectDetailView: View {
         return tasks.count
     }
     
-    // MARK: - Exams Section
     private var examsListSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(languageStore.strings.exams_section)
@@ -513,7 +508,6 @@ struct SubjectDetailView: View {
     }
 }
 
-// MARK: - Subject Add Menu Overlay
 
 struct SubjectAddMenuOverlay: View {
     @Binding var isPresented: Bool
@@ -602,7 +596,6 @@ struct SubjectAddMenuOverlay: View {
     }
 }
 
-// MARK: - Subject Finished Overlay
 
 struct SubjectFinishedOverlay: View {
     @Binding var isPresented: Bool
@@ -705,7 +698,6 @@ struct SubjectFinishedOverlay: View {
     }
 }
 
-// MARK: - StatCard
 
 struct StatCard: View {
     @EnvironmentObject private var theme: StudIATaskTheme

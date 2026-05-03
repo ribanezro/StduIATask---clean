@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - ColorCircle
 
 struct ColorCircle: View {
     let color: Color

@@ -1,6 +1,5 @@
 import Foundation
 
-// MARK: - Notificacions
 
 extension Notification.Name {
     static let subjectsDidChange      = Notification.Name("subjectsDidChange")

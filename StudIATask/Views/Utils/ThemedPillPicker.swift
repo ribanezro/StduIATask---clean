@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - ThemedPillPicker
 
 struct ThemedPillPicker<Option: Hashable>: View {
     let options: [Option]

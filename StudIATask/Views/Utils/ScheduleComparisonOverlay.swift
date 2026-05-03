@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - ScheduleComparisonOverlay
 
 /// Full de vidre inferior que es mostra després de generar un horari nou.
 /// Compara el pla de sessions nou amb l'anterior.
@@ -11,7 +10,6 @@ struct ScheduleComparisonOverlay: View {
 
     private var isPresented: Bool { comparison != nil }
 
-    // MARK: - Body
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -67,7 +65,6 @@ struct ScheduleComparisonOverlay: View {
         .animation(.spring(response: 0.4, dampingFraction: 0.85), value: isPresented)
     }
 
-    // MARK: - Seccions
 
     private var dragHandle: some View {
         Capsule()
@@ -218,7 +215,6 @@ struct ScheduleComparisonOverlay: View {
         .buttonStyle(.plain)
     }
 
-    // MARK: - Privat
 
     private func dismiss() {
         withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) {

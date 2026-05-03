@@ -1,7 +1,6 @@
 import SwiftUI
 import CoreData
 
-// MARK: - WeekScheduleView
 
 struct WeekScheduleView: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -88,7 +87,6 @@ struct WeekScheduleView: View {
         }
     }
 
-    // MARK: - Header bar
 
     private var headerBar: some View {
         HStack(spacing: 0) {
@@ -139,7 +137,6 @@ struct WeekScheduleView: View {
         .padding(.vertical, 4)
     }
 
-    // MARK: - View toggle bar (below day strip)
 
     private var viewToggleBar: some View {
         HStack {
@@ -167,7 +164,6 @@ struct WeekScheduleView: View {
         .buttonStyle(.plain)
     }
 
-    // MARK: - Week Day Strip
 
     private var weekDayStrip: some View {
         HStack(spacing: 4) {
@@ -211,7 +207,6 @@ struct WeekScheduleView: View {
         .padding(.vertical, 8)
     }
 
-    // MARK: - Day Agenda
 
     private var dayAgenda: some View {
         let sessions = sessionVM.sessionsForDay(selectedDate)
@@ -247,7 +242,6 @@ struct WeekScheduleView: View {
         }
     }
 
-    // MARK: - Helpers
 
     private func shift(by weeks: Int) {
         selectedDate = Calendar.current.date(byAdding: .weekOfYear, value: weeks, to: selectedDate) ?? selectedDate
@@ -269,7 +263,6 @@ struct WeekScheduleView: View {
     }
 }
 
-// MARK: - WeekTimetableView
 
 struct WeekTimetableView: View {
     let weekDays: [Date]
@@ -342,7 +335,6 @@ struct WeekTimetableView: View {
         }
     }
 
-    // MARK: - Grid helpers
 
     @ViewBuilder
     private func hourGrid(dayColWidth: CGFloat) -> some View {
@@ -410,7 +402,6 @@ struct WeekTimetableView: View {
         }
     }
 
-    // MARK: - Drag gesture
 
     private func dragGesture(for session: StudySessionEntity,
                               block: BlockFrame,
@@ -468,7 +459,6 @@ struct WeekTimetableView: View {
         onReschedule(session, newStart, min(newEnd, maxEnd))
     }
 
-    // MARK: - Block frame
 
     struct BlockFrame { let x: CGFloat; let y: CGFloat; let width: CGFloat; let height: CGFloat }
 
@@ -495,7 +485,6 @@ struct WeekTimetableView: View {
     }
 }
 
-// MARK: - TimetableBlock (glass style)
 
 private struct TimetableBlock: View {
     let session: StudySessionEntity
@@ -558,7 +547,6 @@ private struct TimetableBlock: View {
     }
 }
 
-// MARK: - DaySummaryChip
 
 private struct DaySummaryChip: View {
     let sessions: [StudySessionEntity]
@@ -583,7 +571,6 @@ private struct DaySummaryChip: View {
     }
 }
 
-// MARK: - SessionCard
 
 struct SessionCard: View {
     let session: StudySessionEntity
@@ -716,7 +703,6 @@ struct SessionCard: View {
     }
 }
 
-// MARK: - Empty Day View
 
 struct EmptyScheduleDay: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -742,7 +728,6 @@ struct EmptyScheduleDay: View {
     }
 }
 
-// MARK: - Warning Banner
 
 private struct WarningBanner: View {
     let warnings: [String]
@@ -770,7 +755,6 @@ private struct WarningBanner: View {
     }
 }
 
-// MARK: - Generating Overlay
 
 private struct GeneratingOverlay: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -793,7 +777,6 @@ private struct GeneratingOverlay: View {
     }
 }
 
-// MARK: - AddStudySessionSheet
 
 struct AddStudySessionSheet: View {
     @ObservedObject var sessionVM: StudySessionViewModel
@@ -958,7 +941,6 @@ struct AddStudySessionSheet: View {
     }
 }
 
-// MARK: - SessionDetailSheet
 
 struct SessionDetailSheet: View {
     let session: StudySessionEntity
@@ -1056,7 +1038,6 @@ struct SessionDetailSheet: View {
     }
 }
 
-// MARK: - RoundedCorners helper
 
 struct RoundedCorners: Shape {
     var corners: UIRectCorner
@@ -1067,7 +1048,6 @@ struct RoundedCorners: Shape {
     }
 }
 
-// MARK: - Preview
 
 #Preview {
     NavigationStack {

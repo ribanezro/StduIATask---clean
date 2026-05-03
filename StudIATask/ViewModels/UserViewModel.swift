@@ -2,11 +2,9 @@ import Foundation
 import Combine
 import SwiftUI
 
-// MARK: - UserViewModel
 
 final class UserViewModel: ObservableObject {
 
-    // MARK: - Propietats
 
     @Published var user: UserEntity?
     @Published var isLoading = false
@@ -18,11 +16,9 @@ final class UserViewModel: ObservableObject {
     @ObservedObject private var repository = UserRepository.shared
     private var cancellables = Set<AnyCancellable>()
 
-    // MARK: - Inicialització
 
     init() { setupBindings() }
 
-    // MARK: - Configuració
 
     private func setupBindings() {
         repository.$user
@@ -54,11 +50,9 @@ final class UserViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
-    // MARK: - Consultes
 
     func loadUser() { repository.loadUser() }
 
-    // MARK: - Actualització
 
     func createOrUpdateUser(
         name: String,
@@ -142,11 +136,9 @@ final class UserViewModel: ObservableObject {
 
     func updateAverageGrade(_ grade: Double) { repository.updateAverageGrade(grade) }
 
-    // MARK: - Eliminació
 
     func deleteUserAccount() { repository.deleteUser() }
 
-    // MARK: - Propietats derivades
 
     var isLoggedIn:               Bool                  { user != nil }
     var userLanguage:             UserEntity.Language   { user?.languageEnum ?? .catalan }

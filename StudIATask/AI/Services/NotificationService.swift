@@ -2,7 +2,6 @@ import Foundation
 import UserNotifications
 import CoreData
 
-// MARK: - NotificationService
 
 @MainActor
 final class NotificationService {
@@ -10,13 +9,11 @@ final class NotificationService {
     private let center = UNUserNotificationCenter.current()
     private init() {}
 
-    // MARK: - Permisos
 
     func requestPermission() async -> Bool {
         (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
     }
 
-    // MARK: - Programació
 
     func scheduleNotification(title: String, body: String, date: Date, identifier: String) async {
         let content = UNMutableNotificationContent()

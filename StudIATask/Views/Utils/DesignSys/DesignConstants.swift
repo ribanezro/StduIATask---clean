@@ -1,10 +1,8 @@
 import SwiftUI
 
-// MARK: - DesignConstants
 
 struct DesignConstants {
 
-    // MARK: - Propietats
 
     static let paddingHorizontal: CGFloat = 20
     static let paddingVertical: CGFloat = 16

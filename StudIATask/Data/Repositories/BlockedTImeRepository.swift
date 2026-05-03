@@ -1,7 +1,6 @@
 import Foundation
 import CoreData
 
-// MARK: - BlockedTimeRepository
 
 final class BlockedTimeRepository {
 
@@ -9,7 +8,6 @@ final class BlockedTimeRepository {
     private let context = PersistenceController.shared.container.viewContext
     private init() {}
 
-    // MARK: - Escriptura
 
     @discardableResult
     func createBlockedTime(name: String, date: Date, startTime: Date,
@@ -27,7 +25,6 @@ final class BlockedTimeRepository {
         return blocked
     }
 
-    // MARK: - Consultes
 
     func fetchAll() throws -> [BlockedTimeEntity] {
         let request: NSFetchRequest<BlockedTimeEntity> = BlockedTimeEntity.fetchRequest()
@@ -61,7 +58,6 @@ final class BlockedTimeRepository {
         return try context.fetch(request)
     }
 
-    // MARK: - Actualització
 
     func updateBlockedTime(_ blocked: BlockedTimeEntity, name: String? = nil, date: Date? = nil,
                            startTime: Date? = nil, endTime: Date? = nil,
@@ -75,7 +71,6 @@ final class BlockedTimeRepository {
         NotificationCenter.default.post(name: .blockedTimesDidChange, object: nil)
     }
 
-    // MARK: - Eliminació
 
     func deleteBlockedTime(_ blocked: BlockedTimeEntity) throws {
         context.delete(blocked)

@@ -2,11 +2,9 @@ import Foundation
 import CoreData
 import Combine
 
-// MARK: - ExamViewModel
 
 final class ExamViewModel: ObservableObject {
 
-    // MARK: - Propietats
 
     @Published var exams:     [ExamEntity] = []
     @Published var isLoading  = false
@@ -15,7 +13,6 @@ final class ExamViewModel: ObservableObject {
     private let repository   = ExamRepository.shared
     private var cancellables = Set<AnyCancellable>()
 
-    // MARK: - Inicialització
 
     init() {
         NotificationCenter.default.publisher(for: .examsDidChange)
@@ -23,7 +20,6 @@ final class ExamViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
-    // MARK: - Consultes
 
     func loadExams(for subject: SubjectEntity? = nil) {
         isLoading = true
@@ -33,7 +29,6 @@ final class ExamViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Escriptura
 
     func addExam(
         name: String,
@@ -71,7 +66,6 @@ final class ExamViewModel: ObservableObject {
         NotificationCenter.default.post(name: .examsDidChange, object: nil)
     }
 
-    // MARK: - Eliminació
 
     func deleteExam(_ exam: ExamEntity) {
         let name = exam.name ?? ""

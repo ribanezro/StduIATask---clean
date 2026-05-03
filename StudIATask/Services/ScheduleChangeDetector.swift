@@ -1,7 +1,6 @@
 import Foundation
 import Combine
 
-// MARK: - ScheduleChangeDetector
 
 @MainActor
 final class ScheduleChangeDetector: ObservableObject {
@@ -16,7 +15,6 @@ final class ScheduleChangeDetector: ObservableObject {
 
     private init() {}
 
-    // MARK: - Raó del canvi
 
     enum ChangeReason {
         case taskAdded(String)
@@ -44,7 +42,6 @@ final class ScheduleChangeDetector: ObservableObject {
         }
     }
 
-    // MARK: - Notificació de canvis
 
     func reportChange(_ reason: ChangeReason) {
         pendingReason = reason
@@ -58,7 +55,6 @@ final class ScheduleChangeDetector: ObservableObject {
         }
     }
 
-    // MARK: - Reset
 
     func dismissPending() {
         pendingRegeneration = false

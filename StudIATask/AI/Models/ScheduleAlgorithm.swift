@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - ScheduleAlgorithm
 
 enum ScheduleAlgorithm: String, CaseIterable {
     case basic       = "basic"

@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - ColorGrid
 
 struct ColorGrid: View {
     let colors: [Color]

@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - AlgorithmPickerMenu
 
 /// Full de selecció inferior per triar quin algorisme de planificació executar.
 struct AlgorithmPickerMenu: View {
@@ -9,7 +8,6 @@ struct AlgorithmPickerMenu: View {
     @EnvironmentObject private var theme: StudIATaskTheme
     @EnvironmentObject private var languageStore: LanguageStore
 
-    // MARK: - Body
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -84,7 +82,6 @@ struct AlgorithmPickerMenu: View {
         .animation(.spring(response: 0.4, dampingFraction: 0.85), value: isPresented)
     }
 
-    // MARK: - Seccions
 
     @ViewBuilder
     private func algorithmRow(_ algo: ScheduleAlgorithm, action: @escaping () -> Void) -> some View {
@@ -133,7 +130,6 @@ struct AlgorithmPickerMenu: View {
         .disabled(!algo.isAvailable)
     }
 
-    // MARK: - Privat
 
     private func dismiss() {
         withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) {

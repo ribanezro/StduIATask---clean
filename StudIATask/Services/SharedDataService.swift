@@ -1,7 +1,6 @@
 import Foundation
 import WidgetKit
 
-// MARK: - SharedDataService
 
 @MainActor
 final class SharedDataService {

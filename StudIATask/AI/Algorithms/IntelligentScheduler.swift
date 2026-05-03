@@ -1,6 +1,5 @@
 import Foundation
 
-// MARK: - SchedulerExam
 
 struct SchedulerExam {
     let id: UUID
@@ -8,11 +7,9 @@ struct SchedulerExam {
     let examDate: Date
 }
 
-// MARK: - IntelligentScheduler
 
 struct IntelligentScheduler {
 
-    // MARK: - Propietats
 
     let minSession = 30
     let maxSession = 120
@@ -26,7 +23,6 @@ struct IntelligentScheduler {
 
     private let slotLookahead = 5
 
-    // MARK: - Generació de pla
 
     func generatePlan(
         tasks: [SchedulerTask],
@@ -203,7 +199,6 @@ struct IntelligentScheduler {
         return sessions
     }
 
-    // MARK: - Actualització de perfil
 
     func updateProfile(
         _ profile: inout UserLearningProfile,
@@ -259,7 +254,6 @@ struct IntelligentScheduler {
     }
 }
 
-// MARK: - Extensió de test
 
 #if DEBUG
 extension IntelligentScheduler {
@@ -307,7 +301,6 @@ extension IntelligentScheduler {
 }
 #endif
 
-// MARK: - Puntuació
 
 private extension IntelligentScheduler {
 

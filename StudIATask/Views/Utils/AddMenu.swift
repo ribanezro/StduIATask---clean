@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - AddMenuOverlay
 
 struct AddMenuOverlay: View {
     @Binding var isPresented: Bool
@@ -113,7 +112,6 @@ struct AddMenuOverlay: View {
         }
     }
 
-    // MARK: - Helpers
 
     private func dismiss() {
         withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) {
@@ -163,7 +161,6 @@ struct AddMenuOverlay: View {
     }
 }
 
-// MARK: - AddMenuItem
 
 private struct AddMenuItem {
     let icon: String
@@ -171,7 +168,6 @@ private struct AddMenuItem {
     let color: Color
 }
 
-// MARK: - AddMenuButton
 
 /// Orange "+" button for use in navigation toolbars.
 struct AddMenuButton: View {
@@ -186,7 +182,6 @@ struct AddMenuButton: View {
     }
 }
 
-// MARK: - SettingsMenuOverlay
 
 struct SettingsMenuOption {
     let icon: String?

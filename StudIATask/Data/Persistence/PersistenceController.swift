@@ -1,6 +1,5 @@
 import CoreData
 
-// MARK: - PersistenceController
 
 class PersistenceController {
 
@@ -11,7 +10,6 @@ class PersistenceController {
     private var storesLoaded = false
     private var storeLoadError: Error?
 
-    // MARK: - Inicialització
 
     init(inMemory: Bool = false) {
         container = NSPersistentCloudKitContainer(name: "StudIATaskModel")
@@ -57,7 +55,6 @@ class PersistenceController {
         description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
     }
 
-    // MARK: - Operacions
 
     func awaitStoreLoaded() async {
         if storesLoaded { return }
@@ -87,7 +84,6 @@ class PersistenceController {
         return context
     }
 
-    // MARK: - Propietats derivades
 
     var viewContext: NSManagedObjectContext { container.viewContext }
     var isReady: Bool { storesLoaded && storeLoadError == nil }
@@ -107,7 +103,6 @@ class PersistenceController {
     #endif
 }
 
-// MARK: - Preview
 
 extension PersistenceController {
     static var preview: PersistenceController = {

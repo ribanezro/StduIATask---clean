@@ -1,12 +1,10 @@
 import Foundation
 import Combine
 
-// MARK: - StudySessionViewModel
 
 @MainActor
 final class StudySessionViewModel: ObservableObject {
 
-    // MARK: - Propietats
 
     @Published var allSessions:   [StudySessionEntity] = []
     @Published var todaySessions: [StudySessionEntity] = []
@@ -24,7 +22,6 @@ final class StudySessionViewModel: ObservableObject {
 
     private var cancellables = Set<AnyCancellable>()
 
-    // MARK: - Inicialització
 
     init() {
         NotificationCenter.default
@@ -43,7 +40,6 @@ final class StudySessionViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
-    // MARK: - Consultes
 
     func loadSessions() {
         allSessions   = (try? sessionRepo.fetchAll()) ?? []
@@ -59,7 +55,6 @@ final class StudySessionViewModel: ObservableObject {
         (try? sessionRepo.fetchForWeek(containing: date)) ?? []
     }
 
-    // MARK: - Escriptura
 
     func addSession(subject: SubjectEntity,
                     task: TaskEntity? = nil,
@@ -92,7 +87,6 @@ final class StudySessionViewModel: ObservableObject {
         loadSessions()
     }
 
-    // MARK: - Generació d'horari
 
     func generateSchedule(horizonDays: Int = 14) async {
         isGenerating = true
@@ -156,7 +150,6 @@ final class StudySessionViewModel: ObservableObject {
         isGenerating = false
     }
 
-    // MARK: - Propietats derivades
 
     var completedTodayCount: Int  { todaySessions.filter { $0.isCompleted }.count }
     var totalTodayHours:     Double { todaySessions.reduce(0) { $0 + $1.durationHours } }

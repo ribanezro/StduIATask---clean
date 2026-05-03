@@ -1,7 +1,6 @@
 import Foundation
 import CoreData
 
-// MARK: - StudyPreferences
 
 struct StudyPreferences: Codable {
     var maxDailyStudyHours: Double = 6.0
@@ -19,7 +18,6 @@ struct StudyPreferences: Codable {
     static var defaults: StudyPreferences { StudyPreferences() }
 }
 
-// MARK: - UserEntity+StudyPreferences
 
 extension UserEntity {
     var studyPreferences: StudyPreferences {
@@ -31,7 +29,6 @@ extension UserEntity {
     }
 }
 
-// MARK: - WeeklyAvailability
 
 struct WeeklyAvailability: Codable {
     var monday:    [[Int]] = [[9, 22]]
@@ -58,7 +55,6 @@ struct WeeklyAvailability: Codable {
     static var defaults: WeeklyAvailability { WeeklyAvailability() }
 }
 
-// MARK: - UserEntity+WeeklyAvailability
 
 extension UserEntity {
     var weeklyAvailability: WeeklyAvailability {
@@ -70,7 +66,6 @@ extension UserEntity {
     }
 }
 
-// MARK: - Models d'entrada/sortida
 
 struct SchedulerInput {
     let tasks: [TaskEntity]
@@ -89,7 +84,6 @@ struct SchedulerResult {
     let warnings: [String]
 }
 
-// MARK: - StudySchedulerAlgorithm
 
 final class StudySchedulerAlgorithm {
     static func examStudyHorizonDays(_ type: String) -> Int {
@@ -118,7 +112,6 @@ final class StudySchedulerAlgorithm {
         examTotalStudyHours(examType, subjectWeeklyHours: subjectWeeklyHours)
     }
 
-    // MARK: - Punt d'entrada
 
     static func run(_ input: SchedulerInput) -> SchedulerResult {
         var proposals: [SessionProposal] = []
@@ -213,7 +206,6 @@ final class StudySchedulerAlgorithm {
         return SchedulerResult(proposals: proposals, warnings: warnings)
     }
 
-    // MARK: - Construcció de tasques
 
     private static func buildWorkItems(from input: SchedulerInput) -> [WorkItem] {
         var items: [WorkItem] = []
@@ -332,7 +324,6 @@ final class StudySchedulerAlgorithm {
         return items
     }
 
-    // MARK: - Helpers de puntuació
 
     private static func taskPriority(_ task: TaskEntity) -> Double {
         switch task.priorityEnum {
@@ -349,7 +340,6 @@ final class StudySchedulerAlgorithm {
             .reduce(0) { $0 + $1.durationMinutes }
     }
 
-    // MARK: - Franges lliures
 
     private static func freeSlots(
         on day: Date,
@@ -420,7 +410,6 @@ final class StudySchedulerAlgorithm {
         return result.filter { $0.duration >= prefs.minSessionMinutes }
     }
 
-    // MARK: - Revisió pre-examen
 
     private static func injectPreExamSessions(
         _ proposals: inout [SessionProposal],
@@ -462,7 +451,6 @@ final class StudySchedulerAlgorithm {
         }
     }
 
-    // MARK: - Festius
 
     private static func isHoliday(_ date: Date, holidays: [HolidayEntity]) -> Bool {
         let cal = Calendar.current
@@ -474,7 +462,6 @@ final class StudySchedulerAlgorithm {
     }
 }
 
-// MARK: - WorkItem
 
 private class WorkItem {
     let id: UUID
@@ -504,7 +491,6 @@ private class WorkItem {
     func deadlineExceeded(on day: Date) -> Bool { deadline < day }
 }
 
-// MARK: - TimeSlot
 
 private struct TimeSlot {
     let start: Date

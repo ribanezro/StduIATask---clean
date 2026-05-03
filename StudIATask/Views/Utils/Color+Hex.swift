@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - Color+Hex
 
 extension Color {
     // Best-effort conversion; iOS path uses UIKit for accuracy
@@ -76,7 +75,6 @@ extension Color {
 #if canImport(UIKit)
 import UIKit
 
-// MARK: - UIColor+Hex
 
 extension UIColor {
     // Failable helper used by Color(hex:) — UIKit parses colors more reliably than manual parsing

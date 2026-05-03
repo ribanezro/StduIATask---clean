@@ -1,7 +1,6 @@
 import Foundation
 import CoreData
 
-// MARK: - TaskRepository
 
 final class TaskRepository {
     static let shared = TaskRepository()
@@ -11,7 +10,6 @@ final class TaskRepository {
         PersistenceController.shared.container.viewContext
     }
 
-    // MARK: - Escriptura
 
     @discardableResult
     func create(
@@ -43,7 +41,6 @@ final class TaskRepository {
         return task
     }
 
-    // MARK: - Actualització
 
     func update(
         task: TaskEntity,
@@ -72,14 +69,12 @@ final class TaskRepository {
         save()
     }
 
-    // MARK: - Eliminació
 
     func delete(_ task: TaskEntity) {
         context.delete(task)
         save()
     }
 
-    // MARK: - Consultes
 
     func fetchAll(for subject: SubjectEntity? = nil) -> [TaskEntity] {
         let request = TaskEntity.fetchRequest()
@@ -125,7 +120,6 @@ final class TaskRepository {
         return (try? context.fetch(request)) ?? []
     }
 
-    // MARK: - Persistència
 
     private func save() {
         PersistenceController.shared.save()

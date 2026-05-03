@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - ChatView
 
 struct ChatView: View {
 
@@ -47,7 +46,6 @@ struct ChatView: View {
         }
     }
 
-    // MARK: - Toolbar
 
     @ToolbarContentBuilder
     private var navBar: some ToolbarContent {
@@ -70,7 +68,6 @@ struct ChatView: View {
         }
     }
 
-    // MARK: - Context strip
 
     private var contextStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -141,7 +138,6 @@ struct ChatView: View {
         }
     }
 
-    // MARK: - Messages pane
 
     private var messagesPane: some View {
         ScrollViewReader { proxy in
@@ -191,7 +187,6 @@ struct ChatView: View {
         }
     }
 
-    // MARK: - Welcome view
 
     private var welcomeView: some View {
         VStack(spacing: 24) {
@@ -244,7 +239,6 @@ struct ChatView: View {
         }
     }
 
-    // MARK: - Suggestion chips row
 
     private var suggestionRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -301,7 +295,6 @@ struct ChatView: View {
         Task { await chatService.sendMessage(text) }
     }
 
-    // MARK: - Input bar
 
     private var inputBar: some View {
         HStack(spacing: 10) {
@@ -369,7 +362,6 @@ struct ChatView: View {
     }
 }
 
-// MARK: - AIAvatar
 
 struct AIAvatar: View {
     let size: CGFloat
@@ -397,7 +389,6 @@ struct AIAvatar: View {
     }
 }
 
-// MARK: - MessageBubble
 
 struct MessageBubble: View {
     let message: ChatMessage
@@ -474,7 +465,6 @@ struct MessageBubble: View {
     }
 }
 
-// MARK: - TypingBubble
 
 struct TypingBubble: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -517,7 +507,6 @@ struct TypingBubble: View {
     }
 }
 
-// MARK: - ContextPill
 
 private struct ContextPill: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -543,7 +532,6 @@ private struct ContextPill: View {
     }
 }
 
-// MARK: - SuggestionChip
 
 private struct SuggestionChip: View {
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -572,14 +560,12 @@ private struct SuggestionChip: View {
     }
 }
 
-// MARK: - Suggestion model
 
 struct Suggestion {
     let icon: String
     let text: String
 }
 
-// MARK: - Preview
 
 #Preview {
     NavigationStack {

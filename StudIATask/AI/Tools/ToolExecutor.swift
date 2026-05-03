@@ -1,7 +1,6 @@
 import Foundation
 import CoreData
 
-// MARK: - ToolExecutor
 
 @MainActor
 final class ToolExecutor {
@@ -21,7 +20,6 @@ final class ToolExecutor {
         }
     }
 
-    // MARK: - taskTool
 
     private func handleTask(input: [String: Any]) -> String {
         guard let action = input["action"] as? String else { return "Falta el camp action." }
@@ -87,7 +85,6 @@ final class ToolExecutor {
         }
     }
 
-    // MARK: - subjectTool
 
     private func handleSubject(input: [String: Any]) -> String {
         guard let action = input["action"] as? String else { return "Falta el camp action." }
@@ -111,7 +108,6 @@ final class ToolExecutor {
         }
     }
 
-    // MARK: - examTool
 
     private func handleExam(input: [String: Any]) -> String {
         guard let action = input["action"] as? String else { return "Falta el camp action." }
@@ -153,7 +149,6 @@ final class ToolExecutor {
         }
     }
 
-    // MARK: - holidayTool
 
     private func handleHoliday(input: [String: Any]) -> String {
         guard let action = input["action"] as? String else { return "Falta el camp action." }
@@ -196,7 +191,6 @@ final class ToolExecutor {
         }
     }
 
-    // MARK: - blockedTimeTool
 
     private func handleBlockedTime(input: [String: Any]) -> String {
         guard let action = input["action"] as? String else { return "Falta el camp action." }
@@ -277,7 +271,6 @@ final class ToolExecutor {
         }
     }
 
-    // MARK: - studySessionTool
 
     private func handleStudySession(input: [String: Any]) -> String {
         guard let action = input["action"] as? String else { return "Falta el camp action." }
@@ -330,7 +323,6 @@ final class ToolExecutor {
         }
     }
 
-    // MARK: - scheduleGeneratorTool
 
     private func handleScheduleGenerator(input: [String: Any]) -> String {
         guard let action = input["action"] as? String else { return "Falta el camp action." }

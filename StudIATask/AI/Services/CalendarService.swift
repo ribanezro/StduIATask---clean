@@ -2,7 +2,6 @@ import Foundation
 import EventKit
 import SwiftUI
 
-// MARK: - CalendarService
 
 @MainActor
 final class CalendarService {
@@ -11,7 +10,6 @@ final class CalendarService {
     @AppStorage("calendar_access_granted") var accessGranted = false
     private init() {}
 
-    // MARK: - Permisos
 
     func requestAccess() async -> Bool {
         let granted = (try? await store.requestFullAccessToEvents()) ?? false
@@ -19,7 +17,6 @@ final class CalendarService {
         return granted
     }
 
-    // MARK: - Consultes
 
     func fetchEvents(for days: Int) -> [String] {
         guard accessGranted else { return [] }
@@ -35,7 +32,6 @@ final class CalendarService {
         return events.map { "\(df.string(from: $0.startDate)) — \(tf.string(from: $0.endDate)): \($0.title ?? "")" }
     }
 
-    // MARK: - Escriptura
 
     func createEvent(title: String, start: Date, end: Date, notes: String?) async -> Bool {
         guard accessGranted else { return false }

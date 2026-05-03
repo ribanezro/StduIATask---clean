@@ -14,7 +14,6 @@ struct Strings {
         Strings(lang: lang)
     }
 
-    // MARK: - Splash
     var app_title: String {
         switch lang {
         case .ca: return "StudIATask"
@@ -47,7 +46,6 @@ struct Strings {
         }
     }
 
-    // MARK: - LogIn
     var login_subtitle: String {
         switch lang {
         case .ca: return "Benvingut/da de nou"
@@ -104,7 +102,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Forgot Password
     var reset_instructions: String {
         switch lang {
         case .ca: return "Introdueix el teu correu per rebre un enllaç de restabliment."
@@ -137,7 +134,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Global Navigation
     var tab_home: String {
         switch lang {
         case .ca: return "Inici"
@@ -178,7 +174,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Settings and Profile
     var preferences_title: String {
         switch lang {
         case .ca: return "Preferències"
@@ -275,7 +270,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Add Menu
     var add_title: String {
         switch lang {
         case .ca: return "Afegir"
@@ -324,7 +318,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Generic UI
     var ok: String {
         switch lang {
         case .ca: return "D'acord"
@@ -365,7 +358,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Subjects
     var subjects_title: String {
         switch lang {
         case .ca: return "Les teves assignatures"
@@ -598,7 +590,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Availability
     var availability_title: String {
         switch lang {
         case .ca: return "La teva Disponibilitat"
@@ -687,7 +678,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Home
     var greeting_morning: String { lang == .en ? "Good morning" : (lang == .es ? "Buenos días" : "Bon dia") }
     var greeting_afternoon: String { lang == .en ? "Good afternoon" : (lang == .es ? "Buenas tardes" : "Bona tarda") }
     var greeting_evening: String { lang == .en ? "Good evening" : (lang == .es ? "Buenas noches" : "Bona nit") }
@@ -714,7 +704,6 @@ struct Strings {
     var generate_schedule_ai: String { lang == .en ? "Generate schedule with AI" : (lang == .es ? "Generar horario con IA" : "Generar horari amb IA") }
     var generate_schedule_ai_subtitle: String { lang == .en ? "Create a personalized study plan for today" : (lang == .es ? "Crea un plan de estudio personalizado para hoy" : "Crea un pla d'estudi personalitzat per avui") }
 
-    // MARK: - Task/Exam Forms
     var close: String { lang == .en ? "Close" : (lang == .es ? "Cerrar" : "Tancar") }
     var required: String { lang == .en ? "Required" : (lang == .es ? "Requerida" : "Requerida") }
     var unnamed: String { lang == .en ? "Unnamed" : (lang == .es ? "Sin nombre" : "Sense nom") }
@@ -749,7 +738,6 @@ struct Strings {
     var additional_notes: String { lang == .en ? "Additional notes" : (lang == .es ? "Notas adicionales" : "Notes addicionals") }
     var update_exam: String { lang == .en ? "Update Exam" : (lang == .es ? "Actualizar Examen" : "Actualitzar Examen") }
 
-    // MARK: - Schedule / Settings / Profile extras
     var generate: String { lang == .en ? "Generate" : (lang == .es ? "Generar" : "Generar") }
     var generate_schedule_warning: String {
         switch lang {
@@ -791,7 +779,6 @@ struct Strings {
     var changes_saved: String { lang == .en ? "Changes saved" : (lang == .es ? "Cambios guardados" : "Canvis desats") }
     var profile_updated_success: String { lang == .en ? "Your profile was updated successfully" : (lang == .es ? "Tu perfil se ha actualizado correctamente" : "El teu perfil s'ha actualitzat correctament") }
 
-    // MARK: - Settings (UserProfileView)
     var app_settings: String { lang == .en ? "App settings" : (lang == .es ? "Configuración de la app" : "Configuració de l'app") }
     var language_short: String { lang == .en ? "Language" : (lang == .es ? "Idioma" : "Idioma") }
     var availability_short: String { lang == .en ? "Availability" : (lang == .es ? "Disponibilidad" : "Disponibilitat") }
@@ -820,10 +807,8 @@ struct Strings {
         }
     }
 
-    // MARK: - Global Navigation (extra tab)
     var tab_tasks: String { lang == .en ? "Tasks" : (lang == .es ? "Tareas" : "Tasques") }
 
-    // MARK: - Home extras
     var add_item: String { lang == .en ? "Add" : (lang == .es ? "Añadir" : "Afegeix") }
     var upcoming: String { lang == .en ? "Upcoming" : (lang == .es ? "Próximamente" : "Properament") }
     var tomorrow: String { lang == .en ? "Tomorrow" : (lang == .es ? "Mañana" : "Demà") }
@@ -844,7 +829,6 @@ struct Strings {
         : "\(n) tasca\(n == 1 ? "" : "ques") vençuda\(n == 1 ? "" : "es")")
     }
 
-    // MARK: - Pomodoro
     var pomodoro_task_done_question: String { lang == .en ? "Did you finish the task?" : (lang == .es ? "¿Has terminado la tarea?" : "Has acabat la tasca?") }
     var pomodoro_yes_done: String { lang == .en ? "Yes, completed" : (lang == .es ? "Sí, completada" : "Sí, completada") }
     var pomodoro_needs_more: String { lang == .en ? "No, needs more time" : (lang == .es ? "No, falta tiempo" : "No, falta temps") }
@@ -868,7 +852,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Stats
     var tab_stats: String { lang == .en ? "Stats" : (lang == .es ? "Estadísticas" : "Estadístiques") }
     var stats_total_hours: String { lang == .en ? "Study hours" : (lang == .es ? "Horas de estudio" : "Hores d'estudi") }
     var stats_streak: String { lang == .en ? "Streak" : (lang == .es ? "Racha" : "Ratxa") }
@@ -883,7 +866,6 @@ struct Strings {
     var hours_studied_label: String { lang == .en ? "Hours studied" : (lang == .es ? "Horas estudiadas" : "Hores estudiades") }
     var days_in_a_row: String { lang == .en ? "Days in a row" : (lang == .es ? "Días seguidos" : "Dies seguits") }
 
-    // MARK: - Generic actions
     var edit: String { lang == .en ? "Edit" : (lang == .es ? "Editar" : "Editar") }
     var optional_label: String { lang == .en ? "(optional)" : (lang == .es ? "(opcional)" : "(opcional)") }
     var action_irreversible: String {
@@ -906,7 +888,6 @@ struct Strings {
     }
     var subject_section: String { lang == .en ? "Subject" : (lang == .es ? "Asignatura" : "Assignatura") }
 
-    // MARK: - Weekly Schedule / Sessions
     var no_session_today: String {
         switch lang {
         case .ca: return "Cap sessió per avui"
@@ -947,7 +928,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Tasks (AddTask / TaskDetail)
     var date_and_priority: String { lang == .en ? "Date and Priority" : (lang == .es ? "Fecha y Prioridad" : "Data i Prioritat") }
     var due_date: String { lang == .en ? "Due date" : (lang == .es ? "Fecha de entrega" : "Data de lliurament") }
     var time_slot: String { lang == .en ? "Time slot" : (lang == .es ? "Franja horaria" : "Franja horària") }
@@ -1002,7 +982,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Blocked Time
     var edit_block: String { lang == .en ? "Edit Block" : (lang == .es ? "Editar Bloqueo" : "Editar Bloqueig") }
     var new_block_short: String { lang == .en ? "New Block" : (lang == .es ? "Nuevo Bloqueo" : "Nou Bloqueig") }
     var new_block_full: String { lang == .en ? "New Time Block" : (lang == .es ? "Nuevo Bloqueo de Horas" : "Nou Bloqueig d'Hores") }
@@ -1056,7 +1035,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Vacation
     var edit_vacation: String { lang == .en ? "Edit Vacation" : (lang == .es ? "Editar Vacaciones" : "Editar Vacances") }
     var new_vacation: String { lang == .en ? "New Vacation" : (lang == .es ? "Nuevas Vacaciones" : "Noves Vacances") }
     var period_name: String { lang == .en ? "Period name" : (lang == .es ? "Nombre del período" : "Nom del període") }
@@ -1110,7 +1088,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Exam Detail
     var exam_detail_title: String { lang == .en ? "Exam details" : (lang == .es ? "Detalles del examen" : "Detalls de l'examen") }
     var no_additional_notes: String { lang == .en ? "No additional notes" : (lang == .es ? "Sin notas adicionales" : "Sense notes addicionals") }
     var grade_section: String { lang == .en ? "Grade" : (lang == .es ? "Calificación" : "Qualificació") }
@@ -1136,7 +1113,6 @@ struct Strings {
     var grade_acceptable: String { lang == .en ? "Acceptable" : (lang == .es ? "Aceptable" : "Acceptable") }
     var grade_insufficient: String { lang == .en ? "Insufficient" : (lang == .es ? "Insuficiente" : "Insuficient") }
 
-    // MARK: - Subject Detail
     var delete_subject: String { lang == .en ? "Delete subject" : (lang == .es ? "Eliminar asignatura" : "Eliminar assignatura") }
     var delete_subject_confirm: String {
         switch lang {
@@ -1191,7 +1167,6 @@ struct Strings {
     var study_hours_stat: String { lang == .en ? "Study hours" : (lang == .es ? "Horas de estudio" : "Hores d'estudi") }
     var finished_badge: String { lang == .en ? "Finished" : (lang == .es ? "Finalizada" : "Finalitzada") }
 
-    // MARK: - Study Preferences
     var max_daily_hours_pref: String { lang == .en ? "Maximum daily hours" : (lang == .es ? "Máximo de horas diarias" : "Màxim d'hores diàries") }
     var algo_max_hours_hint: String {
         switch lang {
@@ -1290,7 +1265,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Onboarding
     var complete_profile_title: String {
         switch lang {
         case .ca: return "Completar Perfil"
@@ -1308,13 +1282,11 @@ struct Strings {
     var add_photo: String { lang == .en ? "Add photo" : (lang == .es ? "Añadir foto" : "Afegir foto") }
     var change_photo: String { lang == .en ? "Change photo" : (lang == .es ? "Cambiar foto" : "Canviar foto") }
 
-    // MARK: - API Key (UserProfileView)
     var api_key_configured: String { lang == .en ? "API Key configured" : "API Key configurada" }
     var api_key_not_configured: String { lang == .en ? "API Key not configured" : "API Key no configurada" }
     var change_api_key: String { lang == .en ? "Change API key" : (lang == .es ? "Cambiar clave API" : "Canvia la clau API") }
     var configure_api_key: String { lang == .en ? "Configure API key" : (lang == .es ? "Configurar clave API" : "Configura la clau API") }
 
-    // MARK: - Tasks filters & states
     var filter_active_label: String { lang == .en ? "Active" : (lang == .es ? "Activas" : "Actives") }
     var filter_done_label: String { lang == .en ? "Done" : (lang == .es ? "Hechas" : "Fetes") }
     var overdue_label: String { lang == .en ? "Overdue" : (lang == .es ? "Vencidas" : "Vençudes") }
@@ -1327,7 +1299,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Availability days
     var availability_days: [String] {
         switch lang {
         case .ca: return ["Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte", "Diumenge"]
@@ -1336,7 +1307,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Schedule regeneration prompt
     var data_changed_reason: String {
         switch lang {
         case .ca: return "Les teves dades han canviat."
@@ -1361,7 +1331,6 @@ struct Strings {
     var keep_current: String { lang == .en ? "Keep current" : (lang == .es ? "Mantener actual" : "Mantenir actual") }
     var regenerate_button: String { lang == .en ? "Regenerate" : "Regenerar" }
 
-    // MARK: - Algorithm picker
     var generate_schedule_button: String {
         switch lang {
         case .ca: return "Generar Horari"
@@ -1371,7 +1340,6 @@ struct Strings {
     }
     var soon_label: String { lang == .en ? "Soon" : (lang == .es ? "Próximamente" : "Aviat") }
 
-    // MARK: - Schedule comparison overlay
     var schedule_generated_title: String {
         switch lang {
         case .ca: return "Horari generat"
@@ -1389,7 +1357,6 @@ struct Strings {
         }
     }
 
-    // MARK: - Exam extras
     func suggested_prep_hours(_ hours: Double) -> String {
         switch lang {
         case .ca: return String(format: "Suggerit: %.1f hores de preparació", hours)
@@ -1406,6 +1373,5 @@ struct Strings {
         }
     }
 
-    // MARK: - Session source
     var manual_label: String { "Manual" }
 }

@@ -2,7 +2,6 @@ import Foundation
 import CoreData
 import Combine
 
-// MARK: - UserRepository
 
 final class UserRepository: NSObject, ObservableObject {
 
@@ -25,7 +24,6 @@ final class UserRepository: NSObject, ObservableObject {
         }
     }
 
-    // MARK: - Configuració
 
     private func setupNotifications() {
         NotificationCenter.default.addObserver(
@@ -40,7 +38,6 @@ final class UserRepository: NSObject, ObservableObject {
         DispatchQueue.main.async { self.loadUser() }
     }
 
-    // MARK: - Consultes
 
     func loadUser() {
         isLoading = true
@@ -65,7 +62,6 @@ final class UserRepository: NSObject, ObservableObject {
         return try? context.fetch(request).first
     }
 
-    // MARK: - Escriptura
 
     func save(
         name: String,
@@ -182,7 +178,6 @@ final class UserRepository: NSObject, ObservableObject {
         }
     }
 
-    // MARK: - Eliminació
 
     func deleteUser() {
         Task { [weak self] in
@@ -195,14 +190,12 @@ final class UserRepository: NSObject, ObservableObject {
         }
     }
 
-    // MARK: - Persistència
 
     private func persistSave() { persistenceController.save() }
 
     deinit { NotificationCenter.default.removeObserver(self) }
 }
 
-// MARK: - RepositoryError
 
 enum RepositoryError: Error, LocalizedError {
     case fetchFailed(String)

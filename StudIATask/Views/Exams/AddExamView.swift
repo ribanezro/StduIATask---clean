@@ -1,11 +1,9 @@
 import SwiftUI
 import CoreData
 
-// MARK: - AddExamView
 
 struct AddExamView: View {
 
-    // MARK: - Propietats
 
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var theme: StudIATaskTheme
@@ -35,7 +33,6 @@ struct AddExamView: View {
     @State private var showErrorAlert = false
     @State private var errorMessage = ""
 
-    // MARK: - Helpers
 
     private var isFormValid: Bool {
         !examName.trimmingCharacters(in: .whitespaces).isEmpty &&
@@ -48,7 +45,6 @@ struct AddExamView: View {
         return languageStore.strings.suggested_prep_hours(hours)
     }
 
-    // MARK: - Body
 
     var body: some View {
         ScrollView {
@@ -107,7 +103,6 @@ struct AddExamView: View {
         }
     }
 
-    // MARK: - Seccions
 
     private var headerIcon: some View {
         VStack(spacing: 8) {
@@ -355,7 +350,6 @@ struct AddExamView: View {
         .opacity(isFormValid ? 1 : 0.6)
     }
 
-    // MARK: - Accions
 
     private func handleSave() {
         guard isFormValid, let subject = selectedSubject else {

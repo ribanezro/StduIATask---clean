@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - SplashView
 
 struct SplashView: View {
     @EnvironmentObject private var session: SessionViewModel

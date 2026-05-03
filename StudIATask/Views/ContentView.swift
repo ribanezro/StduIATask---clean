@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - ContentView
 
 struct ContentView: View {
     @EnvironmentObject private var session:         SessionViewModel

@@ -1,20 +1,17 @@
 import Foundation
 import UserNotifications
 
-// MARK: - NotificationManager
 
 final class NotificationManager {
     static let shared = NotificationManager()
     private init() {}
 
-    // MARK: - Permisos
 
     func requestPermission() {
         UNUserNotificationCenter.current()
             .requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
     }
 
-    // MARK: - Reprogramació
 
     func rescheduleAll() {
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
@@ -71,7 +68,6 @@ final class NotificationManager {
         }
     }
 
-    // MARK: - Privat
 
     private func schedule(id: String, title: String, body: String, at date: Date, sound: UNNotificationSound?) {
         let content = UNMutableNotificationContent()
