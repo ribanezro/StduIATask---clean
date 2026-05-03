@@ -59,8 +59,6 @@ StudIATask/
 │   │   ├── Algorithms/          ← Algorismes de generació d'horaris
 │   │   ├── Models/              ← Models de dades per a la IA
 │   │   ├── Services/            ← Serveis de IA (xat, calendari, notificacions, preferències)
-│   │   ├── Tools/               ← Eines del protocol Tool per a Foundation Models
-│   │   └── Views/               ← Vista del xat (ChatView)
 │   ├── Data/                    ← Capa de persistència
 │   │   ├── Persistence/         ← Configuració del stack CoreData
 │   │   └── Repositories/        ← Repositoris d'accés a les entitats
@@ -78,7 +76,6 @@ StudIATask/
 │       └── Utils/               ← Components reutilitzables i sistema de disseny
 │           └── DesignSys/       ← Paleta de colors, constants visuals i tema global
 ├── StudIATaskTests/             ← Tests unitaris dels algorismes i repositoris
-├── StudIATaskUITests/           ← Tests d'interfície d'usuari
 └── StudIATaskWidgets/           ← Extensió de widget per a la pantalla d'inici
 ```
 
